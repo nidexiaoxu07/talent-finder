@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>天赋探测器 1.0.0｜24 道题 + 自定义补充，本地语义引擎读懂你的话</title>
-<meta name="description" content="24 道题，约 5 分钟。把直觉选择、日常行为、能量信号放在一起，选项不合适还能自己写一句，由本地语义引擎（口语词库、否定转折、语义原型匹配）解析后计入评分；支持 6 道加试校准。">
+<meta name="description" content="完全免费、不收费、不用于盈利。24 道题，约 5 分钟。把直觉选择、日常行为、能量信号放在一起，选项不合适还能自己写一句，由本地语义引擎（口语词库、否定转折、语义原型匹配）解析后计入评分；支持 6 道加试校准。">
 <meta property="og:title" content="天赋探测器｜24 道题找到你的天赋组合">
-<meta property="og:description" content="直觉选择 × 日常行为 × 能量信号，约 5 分钟测出你的天赋倾向；选项不合适还能自己写，本地语义引擎读懂你的话。">
+<meta property="og:description" content="完全免费、不收费、不用于盈利。直觉选择 × 日常行为 × 能量信号，约 5 分钟测出你的天赋倾向；选项不合适还能自己写，本地语义引擎读懂你的话。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F4EFE3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23171A20'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23D9F26B' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FF5B2E'/%3E%3C/svg%3E">
@@ -416,7 +416,12 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 /* ===== 全局组件 ===== */
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,18px);background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:11px 18px;font-size:13.5px;font-weight:600;box-shadow:4px 4px 0 var(--signal);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:99;max-width:calc(100vw - 32px);text-align:center}
 .toast.is-show{opacity:1;transform:translate(-50%,0)}
-.site-footer{max-width:1180px;margin:0 auto;padding:24px 24px 34px;border-top:1px solid rgba(23,26,32,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink-3)}
+.site-footer{max-width:1180px;margin:0 auto;padding:24px 24px 34px;border-top:1px solid rgba(23,26,32,.12);font-size:12px;color:var(--ink-3)}
+.site-footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px}
+.site-disclaimer{display:flex;align-items:flex-start;gap:12px;background:rgba(251,248,240,.82);border:1.5px solid rgba(23,26,32,.2);border-radius:18px;padding:14px 16px;color:var(--ink-2);font-size:12.5px;line-height:1.75}
+.site-disclaimer-tag{flex-shrink:0;font-weight:700;font-size:11.5px;letter-spacing:.04em;background:var(--signal);color:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:2px 8px;line-height:1.5;box-shadow:2px 2px 0 var(--ink)}
+.site-disclaimer p{margin:0}
+.site-disclaimer strong{color:var(--ink);font-weight:700}
 
 /* ===== 响应式 ===== */
 @media (max-width:960px){
@@ -488,6 +493,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
   .manifesto{padding:20px;gap:14px}
   .result-actions .btn{flex:1 1 auto}
   .site-footer{padding:22px 18px 30px}
+  .site-disclaimer{padding:13px 14px;gap:10px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -517,6 +523,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
             <li>24 道题</li>
             <li>约 5 分钟</li>
             <li>三源评分</li>
+            <li>完全免费</li>
             <li>结果只保存在本机</li>
           </ul>
           <div class="cta-row">
@@ -631,6 +638,10 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         <div class="faq">
           <h2>常见问题</h2>
           <details>
+            <summary>这个工具收费吗？会用于盈利吗？</summary>
+            <p>不收费，也不用于盈利。所有题目、结果和 7 天微验证计划都可以免费使用，没有付费解锁项目。测试结果仅供自我探索参考；如遇第三方以本工具名义收费，请勿支付。</p>
+          </details>
+          <details>
             <summary>为什么同一个人的结果可能会变？</summary>
             <p>会。答题时的状态、最近在做的事、对题目的理解都会影响结果。所以别把一次测试当判决：建议隔 2–4 周再测一次，重点看连续两次都靠前的方向。</p>
           </details>
@@ -668,8 +679,14 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 </main>
 
 <footer class="site-footer">
-  <span>天赋探测器 1.0.0 · 本地解析，不收集你的答案</span>
-  <span>天赋是倾向 × 练习 × 机会</span>
+  <div class="site-disclaimer" role="note" aria-label="免责声明">
+    <span class="site-disclaimer-tag">免责声明</span>
+    <p><strong>本工具完全免费、不收费，也不用于盈利。</strong>测试结果仅供自我探索和娱乐参考，不构成心理诊断、医疗建议或职业测评。如遇任何第三方以本工具名义收费，请勿支付。</p>
+  </div>
+  <div class="site-footer-row">
+    <span>天赋探测器 1.0.0 · 本地解析，不收集你的答案</span>
+    <span>天赋是倾向 × 练习 × 机会</span>
+  </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -3057,7 +3074,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         (isCloudPage() ? '<button type="button" class="btn btn-ghost" data-action="share">分享给朋友 <span class="arrow" aria-hidden="true">↗</span></button>' : '') +
         '<button type="button" class="btn btn-ghost" data-action="restart">重新测一次</button>' +
       '</div>' +
-      '<p class="result-foot">结果已自动保存在这台设备的浏览器里 · 清除浏览器数据后会消失</p>';
+      '<p class="result-foot">结果已自动保存在这台设备的浏览器里 · 清除浏览器数据后会消失 · 本工具完全免费</p>';
   }
 
   function toggleCheck(index){
