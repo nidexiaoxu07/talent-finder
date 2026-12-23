@@ -592,7 +592,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           <div class="cta-row">
             <button type="button" class="btn btn-primary" data-action="start">开始探测 <span class="arrow" aria-hidden="true">→</span></button>
             <button type="button" class="btn btn-ghost" data-action="scroll-method">它怎么测 ↓</button>
-            <button type="button" class="btn btn-ghost" data-action="share-link" id="shareLinkBtn" hidden>复制无水印链接 <span class="arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="btn btn-ghost" data-action="share-link" id="shareLinkBtn" hidden>复制链接 <span class="arrow" aria-hidden="true">↗</span></button>
           </div>
           <div class="start-saved" id="startSaved"></div>
           <p class="hero-note">不用下载、不用注册，打开这个网页就能开始，手机电脑都行。12 道直觉二选一 + 12 道日常表现题，每题都可以“自己写”。凭真实情况选，别选“应该做到”的那个。</p>
@@ -706,8 +706,8 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
             <p>都不需要。直接打开网页链接就能做题，不用下载安装、不用注册账号、不用填手机号，也不收集你的答案。手机、平板、电脑都能用；把链接发给朋友，他点开就能测，你自己什么都不用部署。</p>
           </details>
           <details>
-            <summary>为什么没有要下载的 AI 模型？</summary>
-            <p>试过。24MB 的浏览器模型在手机上首次初始化经常超过 1 分钟，部分网络会直接失败；实测它只比内置的本地语义引擎高约 1 个百分点。为了保证任何人点开就能用，现在默认使用本地引擎，不再让你等下载，也不再把文字发到任何地方。</p>
+            <summary>为什么没有要下载的模型？</summary>
+            <p>试过。那个二十多 MB 的浏览器模型在手机上首次初始化经常超过 1 分钟，部分网络会直接失败；实测它只比内置的本地语义引擎高约 1 个百分点。为了保证任何人点开就能用，现在默认使用本地引擎，不再让你等下载，也不再把文字发到任何地方。</p>
           </details>
           <details>
             <summary>这个工具收费吗？会用于盈利吗？</summary>
@@ -765,7 +765,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
   </div>
   <div class="site-footer-row">
     <span>天赋探测器 1.3.3 · 本地解析，不收集你的答案</span>
-    <span><a class="footer-clean" href="https://nidexiaoxu07.github.io/talent-finder/" target="_blank" rel="noopener">网页版（无水印）</a> · 天赋是倾向 × 练习 × 机会</span>
+    <span><a class="footer-clean" href="https://nidexiaoxu07.github.io/talent-finder/" target="_blank" rel="noopener">网页版</a> · 天赋是倾向 × 练习 × 机会</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3992,7 +3992,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     copyTextWithFallback(text, '结果已复制，可以发给朋友或存进备忘录', '复制失败，请手动选中文字复制');
   }
   function sharePageLink(){
-    copyTextWithFallback(TF_CLEAN_URL, '无水印链接已复制，发给朋友点开就能测', '复制失败，请手动复制：' + TF_CLEAN_URL);
+    copyTextWithFallback(TF_CLEAN_URL, '链接已复制，发给朋友点开就能测', '复制失败，请手动复制：' + TF_CLEAN_URL);
   }
   function buildShareText(){
     var r = state.result;
