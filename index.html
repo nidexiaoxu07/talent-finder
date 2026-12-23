@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>天赋探测器 1.3.1｜24 道题 + 11 类做法解析，免费打开就能测</title>
-<meta name="description" content="完全免费、不收费、不用于盈利。打开网页就能测，不用下载、不用注册。24 道题，约 5 分钟；新增 11 类做法解析、跳过选项、结果海报和双人对比。选项不合适可以自己写，也可以直接选「都不像我 / 没发生过 / 我也不会」；本地语义增强默认开启、无需下载，也可选深度语义（约 24MB，离线运行、不上传文字）。">
-<meta property="og:title" content="天赋探测器 1.3.1｜24 道题找到你的天赋组合">
+<title>天赋探测器 1.3.3｜24 道题 + 11 类做法解析，免费打开就能测</title>
+<meta name="description" content="完全免费、不收费、不用于盈利。打开网页就能测，不用下载、不用注册。24 道题，约 5 分钟；新增 11 类做法解析、跳过选项、结果海报和双人对比。选项不合适可以自己写，也可以直接选「都不像我 / 没发生过 / 我也不会」；本地语义增强默认开启、无需下载，完全离线、不上传文字。">
+<meta property="og:title" content="天赋探测器 1.3.3｜24 道题找到你的天赋组合">
 <meta property="og:description" content="完全免费、不收费、不用于盈利。直觉选择 × 日常行为 × 能量信号，约 5 分钟测出你的天赋倾向；新增做法解析、跳过选项、结果海报和双人对比。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F4EFE3">
@@ -558,14 +558,16 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
   .ai-progress{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .ai-progress[hidden]{display:none!important}
   .ai-progress .ai-bar{flex:1 1 120px}
+  .footer-clean{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .footer-clean:hover{color:var(--ink)}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand" aria-label="天赋探测器 1.3.1">
+  <div class="brand" aria-label="天赋探测器 1.3.3">
     <span class="brand-mark" aria-hidden="true"></span>
     <span>天赋探测器</span>
-    <span class="brand-ver">1.3.1</span>
+    <span class="brand-ver">1.3.3</span>
   </div>
   <div class="top-meta"><i aria-hidden="true"></i>24 道题 · 约 5 分钟</div>
 </header>
@@ -590,7 +592,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           <div class="cta-row">
             <button type="button" class="btn btn-primary" data-action="start">开始探测 <span class="arrow" aria-hidden="true">→</span></button>
             <button type="button" class="btn btn-ghost" data-action="scroll-method">它怎么测 ↓</button>
-            <button type="button" class="btn btn-ghost" data-action="share-link" id="shareLinkBtn" hidden>复制链接发给朋友 <span class="arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="btn btn-ghost" data-action="share-link" id="shareLinkBtn" hidden>复制无水印链接 <span class="arrow" aria-hidden="true">↗</span></button>
           </div>
           <div class="start-saved" id="startSaved"></div>
           <p class="hero-note">不用下载、不用注册，打开这个网页就能开始，手机电脑都行。12 道直觉二选一 + 12 道日常表现题，每题都可以“自己写”。凭真实情况选，别选“应该做到”的那个。</p>
@@ -679,7 +681,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           <span class="mc-mark" aria-hidden="true">+</span>
           <div>
             <b>选项都不合适？每一题都可以自己写。</b>
-            <p>写下你真实会怎么做、怎么想，系统会在本机用语义引擎分析：结合口语词库、否定与转折（比如“虽然……但是……”）、程度词和语义原型匹配，换算后计入倾向指数。答题时还能打开「深度语义」，让本机的小型语言模型再读一遍，处理更口语、更绕的说法。提交前会先给你看“我读到了什么”，理解错了可以马上改。</p>
+            <p>写下你真实会怎么做、怎么想，系统会在本机用语义引擎分析：结合口语词库、否定与转折（比如“虽然……但是……”）、程度词和语义原型匹配，换算后计入倾向指数。不需要下载模型、不需要联网，打开页面就能用。提交前会先给你看“我读到了什么”，理解错了可以马上改。</p>
           </div>
         </div>
 
@@ -704,6 +706,10 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
             <p>都不需要。直接打开网页链接就能做题，不用下载安装、不用注册账号、不用填手机号，也不收集你的答案。手机、平板、电脑都能用；把链接发给朋友，他点开就能测，你自己什么都不用部署。</p>
           </details>
           <details>
+            <summary>为什么没有要下载的 AI 模型？</summary>
+            <p>试过。24MB 的浏览器模型在手机上首次初始化经常超过 1 分钟，部分网络会直接失败；实测它只比内置的本地语义引擎高约 1 个百分点。为了保证任何人点开就能用，现在默认使用本地引擎，不再让你等下载，也不再把文字发到任何地方。</p>
+          </details>
+          <details>
             <summary>这个工具收费吗？会用于盈利吗？</summary>
             <p>不收费，也不用于盈利。所有题目、结果和 7 天微验证计划都可以免费使用，没有付费解锁项目。测试结果仅供自我探索参考；如遇第三方以本工具名义收费，请勿支付。</p>
           </details>
@@ -717,7 +723,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           </details>
           <details>
             <summary>自己写的答案会怎么理解、怎么计分？</summary>
-            <p>系统先在你的本机解析：按标点和“但是 / 不过 / 虽然”等把话拆成小句，理解转折后的重点、否定指向和程度强弱；再把你写的话归到 11 类做法（独立分析、借鉴经验、动手试错、转交授权、工具放大、社交扩散、退出回避、情绪调节、没发生、不会、无感）。如果读到「没发生 / 不会 / 都不像我」，会直接跳过，不硬算成分数；其余做法会按权重补进对应的天赋倾向。默认的本地语义增强不需要下载；打开「深度语义」后，浏览器会再加载一个小型中文语言模型（约 24MB，只需一次），按语义相似度做一次更细的分类。两者都在本机运行，不上传文字。提交前会先给你看“我读到了什么”，结果页也会列出每一条自定义回答是怎么计入的。</p>
+            <p>系统先在你的本机解析：按标点和“但是 / 不过 / 虽然”等把话拆成小句，理解转折后的重点、否定指向和程度强弱；再把你写的话归到 11 类做法（独立分析、借鉴经验、动手试错、转交授权、工具放大、社交扩散、退出回避、情绪调节、没发生、不会、无感）。如果读到「没发生 / 不会 / 都不像我」，会直接跳过，不硬算成分数；其余做法会按权重补进对应的天赋倾向。整套语义解析都在浏览器本机运行，不需要下载模型、不需要联网，也不上传文字。提交前会先给你看“我读到了什么”，结果页也会列出每一条自定义回答是怎么计入的。</p>
           </details>
           <details>
             <summary>选项都不像我，或者这事没发生过，怎么办？</summary>
@@ -725,7 +731,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           </details>
           <details>
             <summary>用谐音或者网络梗回答，能读懂吗？</summary>
-            <p>能读一部分。系统内置了一张网络用语和谐音梗对照表（比如 yyds、栓Q、蚌埠住了、尊嘟假嘟、我不李姐、躺平、摆烂、社恐、社牛、摸鱼、整活、拿捏、上分、破防），会先把它们翻成普通话再理解，否定用法（例如“不想摆烂”）会反着算；解析预览里会显示“识别到网络用语”，你能看到它翻成了什么。开启深度语义后模型学的是通用中文，新出现的小众梗它可能不认识——遇到这种情况，补一句大白话最稳。</p>
+            <p>能读一部分。系统内置了一张网络用语和谐音梗对照表（比如 yyds、栓Q、蚌埠住了、尊嘟假嘟、我不李姐、躺平、摆烂、社恐、社牛、摸鱼、整活、拿捏、上分、破防），会先把它们翻成普通话再理解，否定用法（例如“不想摆烂”）会反着算；解析预览里会显示“识别到网络用语”，你能看到它翻成了什么。非常小众的新梗可能不在词库里——遇到这种情况，补一句大白话最稳。</p>
           </details>
           <details>
             <summary>结果会保存吗？会上传吗？</summary>
@@ -758,8 +764,8 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     <p><strong>本工具完全免费、不收费，也不用于盈利。</strong>测试结果仅供自我探索和娱乐参考，不构成心理诊断、医疗建议或职业测评。如遇任何第三方以本工具名义收费，请勿支付。</p>
   </div>
   <div class="site-footer-row">
-    <span>天赋探测器 1.3.1 · 本地解析，不收集你的答案</span>
-    <span>天赋是倾向 × 练习 × 机会</span>
+    <span>天赋探测器 1.3.3 · 本地解析，不收集你的答案</span>
+    <span><a class="footer-clean" href="https://nidexiaoxu07.github.io/talent-finder/" target="_blank" rel="noopener">网页版（无水印）</a> · 天赋是倾向 × 练习 × 机会</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1756,7 +1762,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     model:'Xenova/bge-small-zh-v1.5',
     enabled:false, status:'idle', progress:0, error:'', extractor:null, anchors:null, task:null, skipped:false
   };
-  try { AI_SEM.enabled = localStorage.getItem('tf_ai_sem') === '1'; } catch(e){}
+  AI_SEM.enabled = false;
   function aiReady(){ return AI_SEM.status === 'ready' && !!AI_SEM.extractor && !!AI_SEM.anchors; }
   function aiSetProgress(p, note){
     if (AI_SEM.skipped) return;
@@ -1898,7 +1904,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       var box = document.getElementById('aiProgress');
       if (box) box.hidden = true;
       var ta = document.getElementById('customInput');
-      customUI.error = '深度模式这次没加载成功；本地语义增强仍然可用，点一下开关可以重试。';
+      customUI.error = '';
       var errEl = document.getElementById('customError');
       if (errEl) errEl.textContent = customUI.error;
       if (ta) focusQuiet(ta);
@@ -2822,18 +2828,13 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           '<button type="button" class="btn btn-primary btn-sm" data-action="custom-analyze">分析这句话 <span class="arrow" aria-hidden="true">→</span></button>' +
           '<span class="custom-privacy">本地解析，不上传文字</span>' +
         '</div>' +
-        '<div class="ai-box">' +
-          '<button type="button" class="ai-toggle" data-action="ai-toggle" aria-pressed="' + (AI_SEM.enabled ? 'true' : 'false') + '"><span class="ai-dot" aria-hidden="true"></span>深度语义（24MB）：' + (AI_SEM.enabled ? '开' : '关') + '</button>' +
-          '<span class="ai-note">默认的本地语义增强已经开启，不用下载；深度模式是实验功能，会在本机再跑一个约 24MB 的中文模型。首次可能较慢；60 秒没加载好会自动切回本地语义，失败也不影响测试，也可以随时点「先用本地结果」。</span>' +
-        '</div>' +
-        '<p class="ai-lite">本地语义增强：已开启 · 不需要下载</p>' +
-        '<div class="ai-progress" id="aiProgress"' + (AI_SEM.status === 'loading' ? '' : ' hidden') + '><div class="ai-bar"><i id="aiBar" style="width:' + Math.max(3, Math.round(AI_SEM.progress || 0)) + '%"></i></div><span id="aiProgressText">AI 模型加载中 ' + Math.round(AI_SEM.progress || 0) + '%</span><button type="button" class="ai-skip" data-action="ai-skip">先用本地结果</button></div>' +
+        '<p class="ai-lite">本地语义引擎：常开 · 不需要下载 · 不上传文字</p>' +
       '</div>';
     }
 
     var noDims = ctx.mode === 'pair' && (!a.dims || !a.dims.length);
     var toneOnly = ctx.mode === 'scale' && (!a.dims || !a.dims.length);
-    var badgeText = a.aiUsed ? '深度语义 + 本地引擎' : '本地语义引擎';
+    var badgeText = '本地语义引擎';
     var badge = a.skip
       ? '<span class="cp-badge is-warn">这题先跳过</span>'
       : noDims
@@ -2862,7 +2863,6 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       summaryHtml +
       '<p class="cp-effect"><b>怎么计入：</b>' + countLineForAnalysis(a, ctx) + '</p>' +
       '<div class="cp-actions">' + actions + '</div>' +
-      '<div class="ai-progress" id="aiProgress"' + (customUI.aiPending ? '' : ' hidden') + '><div class="ai-bar"><i id="aiBar" style="width:' + Math.max(3, Math.round(AI_SEM.progress || 0)) + '%"></i></div><span id="aiProgressText">AI 正在读取这句话…</span><button type="button" class="ai-skip" data-action="ai-skip">先用本地结果</button></div>' +
     '</div>';
   }
   function rerenderCustomView(){
@@ -2951,10 +2951,10 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     customUI.error = '';
     var ctxObj = { mode:ctx.mode, q:ctx.q, allowed:ctx.allowed || null };
     customUI.analysis = analyzeFreeText(text, ctxObj);
-    customUI.aiPending = !!AI_SEM.enabled;
+    customUI.aiPending = false;
     customUI.stage = 'preview';
     rerenderCustomView();
-    if (AI_SEM.enabled) aiUpgradeAnalysis(text, ctxObj);
+
   }
   var aiUpgradeToken = 0;
   async function aiUpgradeAnalysis(text, ctxObj){
@@ -3659,7 +3659,6 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       return '<article class="cr-item">' +
         '<div class="cr-meta">' +
           '<span class="cr-tag' + (ans.mode === 'calib' ? ' is-calib' : '') + '">' + it.label + ' · ' + it.code + '</span>' +
-          (ans.ai ? '<span class="cr-tag is-ai">深度语义</span>' : '') +
           (ans.slang && ans.slang.length ? '<span class="cr-tag is-slang">网络用语</span>' : '') +
           '<span class="cr-q">' + escHtml(it.prompt) + '</span>' +
         '</div>' +
@@ -3677,7 +3676,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         '</div>' +
         '<span class="cr-count">' + countDesc + '</span>' +
       '</div>' +
-      '<p class="cr-intro">下面是本机对每句话的解析和计分方式：综合口语词库、否定与转折、程度词、题目选项呼应和语义原型匹配来推断；开启过深度语义的回答，还会叠加小型语言模型的语义相似度（标有「深度语义」）。如果你觉得理解偏了，可以重新测一次并换一种更具体的说法。</p>' +
+      '<p class="cr-intro">下面是本机对每句话的解析和计分方式：综合口语词库、否定与转折、程度词、题目选项呼应和语义原型匹配来推断。所有文字都只在本机处理，不上传。如果你觉得理解偏了，可以重新测一次并换一种更具体的说法。</p>' +
       '<div class="cr-list">' + listHtml + '</div>' +
     '</div>';
   }
@@ -3701,7 +3700,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     if (!p.customCount && !p.skipTotal){
       var f1 = DIMS[r.order[0]], f2 = DIMS[r.order[1]];
       return '<section class="profile-panel">' +
-        '<div class="pf-head"><span class="pf-kicker">行为模式画像 · 1.3.1</span>' +
+        '<div class="pf-head"><span class="pf-kicker">行为模式画像 · 1.3.3</span>' +
         '<span class="pf-count">有效题数 ' + TOTAL_QUESTIONS + ' / ' + TOTAL_QUESTIONS + '</span></div>' +
         '<h2>你是怎么把事做成的</h2>' +
         '<p class="pf-line">从 24 道选项看，你更常先【' + f1.name + '】：' + f1.tagline + '；辅助是【' + f2.name + '】。</p>' +
@@ -3729,7 +3728,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       line += '这次没有写自定义答案，做法标签样本不足。';
     }
     return '<section class="profile-panel">' +
-      '<div class="pf-head"><span class="pf-kicker">行为模式画像 · 1.3.1</span>' +
+      '<div class="pf-head"><span class="pf-kicker">行为模式画像 · 1.3.3</span>' +
       '<span class="pf-count">有效题数 ' + p.effective + ' / ' + TOTAL_QUESTIONS + '</span></div>' +
       '<h2>你是怎么把事做成的</h2>' +
       '<p class="pf-line">' + line + '</p>' +
@@ -3993,8 +3992,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     copyTextWithFallback(text, '结果已复制，可以发给朋友或存进备忘录', '复制失败，请手动选中文字复制');
   }
   function sharePageLink(){
-    if (!isCloudPage()) return;
-    copyTextWithFallback(location.href.split('#')[0], '链接已复制，发给朋友点开就能测', '复制失败，请手动复制地址栏的链接');
+    copyTextWithFallback(TF_CLEAN_URL, '无水印链接已复制，发给朋友点开就能测', '复制失败，请手动复制：' + TF_CLEAN_URL);
   }
   function buildShareText(){
     var r = state.result;
@@ -4002,12 +4000,12 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     var k1 = r.order[0], k2 = r.order[1];
     var combo = COMBOS[comboKey(k1, k2)];
     var head = '我在「天赋探测器」测出的天赋组合是【' + combo.name + '】（' + DIMS[k1].name + ' × ' + DIMS[k2].name + '）。24 道题 + 11 类做法解析，约 5 分钟，选项不合适还能自己写，你也来测测：';
-    return head + (isCloudPage() ? location.href.split('#')[0] : '');
+    return head + TF_CLEAN_URL;
   }
   function shareResult(){
     var text = buildShareText();
     if (!text) return;
-    var url = isCloudPage() ? location.href.split('#')[0] : '';
+    var url = TF_CLEAN_URL;
     if (navigator.share && url){
       navigator.share({ title:'天赋探测器', text:text.replace(url, ''), url:url }).catch(function(err){
         if (err && err.name === 'AbortError') return;
@@ -4020,9 +4018,10 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 
 
   /* ===== 1.3.0 结果海报 / 二维码 / 双人对比 ===== */
-  var TF_FALLBACK_URL = 'https://4msqdzd9hvg79.doubao.link/app/app_17mec2tmf03';
+  var TF_CLEAN_URL = 'https://nidexiaoxu07.github.io/talent-finder/';
+  var TF_FALLBACK_URL = TF_CLEAN_URL;
   function getShareUrl(){
-    return isCloudPage() ? location.href.split('#')[0] : TF_FALLBACK_URL;
+    return TF_CLEAN_URL;
   }
   function loadQrLib(){
     if (window.qrcode) return Promise.resolve(true);
@@ -4132,7 +4131,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     var x = c.getContext('2d');
     x.fillStyle = '#F3EEE2'; x.fillRect(0, 0, 1080, 1440);
     x.fillStyle = 'rgba(217,242,107,.55)'; x.beginPath(); x.arc(1010, 120, 190, 0, Math.PI*2); x.fill();
-    x.fillStyle = '#171A20'; tfSetFont(x, 26, 700); x.fillText('天赋探测器 · 1.3.1', 72, 96);
+    x.fillStyle = '#171A20'; tfSetFont(x, 26, 700); x.fillText('天赋探测器 · 1.3.3', 72, 96);
     x.textAlign = 'right'; x.fillStyle = '#6B6F76'; tfSetFont(x, 22, 500); x.fillText('免费 · 不用下载 · 不用注册', 1008, 94); x.textAlign = 'left';
     tfSetFont(x, 76, 900, true);
     var fs = tfFitFont(x, combo.name, 920, 76, 44, 900, true);
@@ -4216,7 +4215,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     var x = c.getContext('2d');
     x.fillStyle = '#F3EEE2'; x.fillRect(0,0,1080,1440);
     x.fillStyle = 'rgba(217,242,107,.55)'; x.beginPath(); x.arc(120, 120, 170, 0, Math.PI*2); x.fill();
-    x.fillStyle = '#171A20'; tfSetFont(x, 26, 700); x.fillText('天赋探测器 · 1.3.1', 72, 96);
+    x.fillStyle = '#171A20'; tfSetFont(x, 26, 700); x.fillText('天赋探测器 · 1.3.3', 72, 96);
     x.textAlign = 'right'; x.fillStyle = '#6B6F76'; tfSetFont(x, 22, 500); x.fillText('双人对比', 1008, 94); x.textAlign = 'left';
     tfSetFont(x, 62, 900, true); x.fillStyle = '#171A20'; x.fillText('你们俩，差在哪', 72, 190);
     var colY = 250;
@@ -4416,7 +4415,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         if (WM_TEXT_RE.test(txt)){
           var target = el;
           var cur = el.parentElement;
-          for (var k = 0; k < 4 && cur && cur !== document.body && cur !== document.documentElement; k++){
+          for (var k = 0; k < 2 && cur && cur !== document.body && cur !== document.documentElement; k++){
             var pos = '';
             try { pos = getComputedStyle(cur).position; } catch(e){}
             if (pos === 'fixed' || pos === 'absolute'){ target = cur; break; }
@@ -4463,5 +4462,6 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
   hidePlatformWatermarks();
 })();
 </script>
+
 </body>
 </html>
