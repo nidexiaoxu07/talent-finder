@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>天赋探测器 1.0.0｜24 道题 + 自定义补充，本地语义引擎读懂你的话</title>
-<meta name="description" content="完全免费、不收费、不用于盈利。24 道题，约 5 分钟。把直觉选择、日常行为、能量信号放在一起，选项不合适还能自己写一句，由本地语义引擎（口语词库、否定转折、语义原型匹配）解析后计入评分；支持 6 道加试校准。">
+<title>天赋探测器 1.0.0｜24 道题 + 自定义补充，本机 AI 读懂你的话</title>
+<meta name="description" content="完全免费、不收费、不用于盈利。24 道题，约 5 分钟。把直觉选择、日常行为、能量信号放在一起，选项不合适还能自己写一句；可开启本机 AI 语义增强（小型中文语言模型，离线运行、不上传文字）。">
 <meta property="og:title" content="天赋探测器｜24 道题找到你的天赋组合">
-<meta property="og:description" content="完全免费、不收费、不用于盈利。直觉选择 × 日常行为 × 能量信号，约 5 分钟测出你的天赋倾向；选项不合适还能自己写，本地语义引擎读懂你的话。">
+<meta property="og:description" content="完全免费、不收费、不用于盈利。直觉选择 × 日常行为 × 能量信号，约 5 分钟测出你的天赋倾向；选项不合适还能自己写，本机 AI 语义增强读懂你的话。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F4EFE3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23171A20'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23D9F26B' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FF5B2E'/%3E%3C/svg%3E">
@@ -220,6 +220,17 @@ h1,h2,h3,h4,p,ul{margin-top:0}
 .custom-count{font-family:var(--mono);font-size:11px;color:var(--ink-3);white-space:nowrap}
 .custom-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
 .custom-privacy{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.ai-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px dashed rgba(23,26,32,.2)}
+.ai-toggle{display:inline-flex;align-items:center;gap:7px;border:1.5px solid rgba(23,26,32,.32);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink-2);transition:background .18s,border-color .18s,color .18s}
+.ai-toggle:hover{border-color:var(--ink);color:var(--ink)}
+.ai-toggle[aria-pressed="true"]{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.ai-dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex-shrink:0}
+.ai-toggle[aria-pressed="true"] .ai-dot{background:var(--lime)}
+.ai-note{flex:1 1 220px;min-width:0;font-size:11.5px;line-height:1.55;color:var(--ink-3)}
+.ai-progress{margin-top:10px;display:flex;align-items:center;gap:10px}
+.ai-bar{flex:1;height:6px;border-radius:999px;background:rgba(23,26,32,.12);overflow:hidden}
+.ai-bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s ease}
+.ai-progress span{font-family:var(--mono);font-size:11px;color:var(--ink-2);white-space:nowrap}
 .cp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .cp-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;border:1.5px solid var(--ink);background:var(--lime)}
 .cp-badge.is-warn{background:#FEF0C7;color:#7A4105;border-color:#D9A441}
@@ -404,6 +415,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 .cr-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:8px}
 .cr-tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--ink);color:var(--paper)}
 .cr-tag.is-calib{background:var(--signal);color:var(--ink)}
+.cr-tag.is-ai{background:var(--lime);color:var(--ink);border:1px solid var(--ink)}
 .cr-q{font-size:12px;color:var(--ink-3);line-height:1.5}
 .cr-quote{margin:0 0 10px;font-size:14px;line-height:1.7;color:var(--ink);word-break:break-word}
 .cr-read{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -617,7 +629,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           <span class="mc-mark" aria-hidden="true">+</span>
           <div>
             <b>选项都不合适？每一题都可以自己写。</b>
-            <p>写下你真实会怎么做、怎么想，系统会在本机用语义引擎分析：结合口语词库、否定与转折（比如“虽然……但是……”）、程度词和语义原型匹配，换算后计入倾向指数。提交前会先给你看“我读到了什么”，理解错了可以马上改。</p>
+            <p>写下你真实会怎么做、怎么想，系统会在本机用语义引擎分析：结合口语词库、否定与转折（比如“虽然……但是……”）、程度词和语义原型匹配，换算后计入倾向指数。答题时还能打开「AI 语义增强」，让本机的小型语言模型再读一遍，处理更口语、更绕的说法。提交前会先给你看“我读到了什么”，理解错了可以马上改。</p>
           </div>
         </div>
 
@@ -651,7 +663,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           </details>
           <details>
             <summary>自己写的答案会怎么理解、怎么计分？</summary>
-            <p>系统会在你的本机运行本地语义引擎：先按标点和“但是 / 不过 / 虽然”等把话拆成小句，理解转折后的重点、否定指向和程度强弱，再结合口语词库、当前题目选项的呼应和一组语义原型句做匹配，最后换算成直觉胜场或 1–5 分计入对应维度。它不联网，也不会上传你写的文字。提交前会展示解析结果让你确认；结果页也会列出每一条自定义回答是怎么计入的。没有读出明确倾向时，会按中性记录或请你改写，不会硬猜。</p>
+            <p>系统先在你的本机用规则引擎解析：按标点和“但是 / 不过 / 虽然”等把话拆成小句，理解转折后的重点、否定指向和程度强弱，再结合口语词库、当前题目选项的呼应和一组语义原型句做匹配。你还可以在答题时打开「AI 语义增强」：浏览器会加载一个小型中文语言模型（约 24MB，只需一次），把你说的话转成语义向量，和六个方向的原型句比较相似度，再和规则结果合并计分，理解会更接近人读。两者都在本机运行，不联网、不上传文字。提交前会先给你看“我读到了什么”，结果页也会列出每一条自定义回答是怎么计入的。</p>
           </details>
           <details>
             <summary>结果会保存吗？会上传吗？</summary>
@@ -1673,8 +1685,173 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     a.polarity = a.dims.length && a.negDims.length ? 'mixed' : (a.dims.length ? 'positive' : (a.negDims.length ? 'negative' : 'neutral'));
     return a;
   }
-  function analyzeFreeText(text, ctx){
+  /* ===== 可选：本机 AI 语义增强 ===== */
+  var AI_SEM = {
+    lib:'https://fastly.jsdelivr.net/npm/@xenova/transformers@2.17.2',
+    model:'Xenova/bge-small-zh-v1.5',
+    enabled:false, status:'idle', progress:0, error:'', extractor:null, anchors:null, task:null
+  };
+  try { AI_SEM.enabled = localStorage.getItem('tf_ai_sem') === '1'; } catch(e){}
+  function aiReady(){ return AI_SEM.status === 'ready' && !!AI_SEM.extractor && !!AI_SEM.anchors; }
+  function aiSetProgress(p, note){
+    AI_SEM.progress = p;
+    var box = document.getElementById('aiProgress');
+    var bar = document.getElementById('aiBar');
+    var txt = document.getElementById('aiProgressText');
+    if (box) box.hidden = false;
+    if (bar) bar.style.width = Math.max(3, Math.round(p)) + '%';
+    if (txt && note) txt.textContent = note;
+    else if (txt) txt.textContent = 'AI 模型加载中 ' + Math.round(p) + '%';
+  }
+  function aiSyncToggle(){
+    var btn = document.querySelector('[data-action="ai-toggle"]');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', AI_SEM.enabled ? 'true' : 'false');
+    btn.innerHTML = '<span class="ai-dot" aria-hidden="true"></span>AI 语义增强：' + (AI_SEM.enabled ? '开' : '关');
+  }
+  function cosineSim(a, b){
+    var dot = 0, na = 0, nb = 0;
+    for (var i = 0; i < a.length; i++){ dot += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
+    if (!na || !nb) return 0;
+    return dot / Math.sqrt(na * nb);
+  }
+  function aiLoad(){
+    if (AI_SEM.task) return AI_SEM.task;
+    AI_SEM.status = 'loading';
+    AI_SEM.progress = 2;
+    AI_SEM.lastTick = Date.now();
+    aiSetProgress(2, '正在准备 AI 引擎…');
+    var work = (async function(){
+      var mod = await import(AI_SEM.lib);
+      var env = mod.env;
+      if (env){
+        env.allowLocalModels = false;
+        env.useBrowserCache = true;
+        env.remoteHost = 'https://hf-mirror.com';
+        env.remotePathTemplate = '{model}/resolve/{revision}/';
+        if (env.backends && env.backends.onnx && env.backends.onnx.wasm) env.backends.onnx.wasm.numThreads = 1;
+      }
+      aiSetProgress(6, '正在加载 AI 引擎…');
+      var ext = await mod.pipeline('feature-extraction', AI_SEM.model, {
+        quantized: true,
+        progress_callback: function(p){
+          if (!p || p.status !== 'progress' || typeof p.progress !== 'number') return;
+          AI_SEM.lastTick = Date.now();
+          var pct = Math.min(92, 8 + p.progress * 0.8);
+          aiSetProgress(pct, 'AI 模型下载中 ' + Math.round(pct) + '%（约 24MB，只需一次）');
+        }
+      });
+      aiSetProgress(94, '正在建立语义基准…');
+      var texts = [];
+      DIM_ORDER.forEach(function(k){ (DIM_PROTOTYPES[k] || []).forEach(function(t){ texts.push(t); }); });
+      var out = await ext(texts, { pooling:'mean', normalize:true });
+      var dim = out.dims[out.dims.length - 1];
+      var data = out.data;
+      var anchors = {}, cursor = 0;
+      DIM_ORDER.forEach(function(k){
+        var list = DIM_PROTOTYPES[k] || [];
+        var n = list.length || 1;
+        var cen = new Float32Array(dim);
+        for (var i = 0; i < n; i++){
+          for (var j = 0; j < dim; j++) cen[j] += data[(cursor + i) * dim + j];
+        }
+        var norm = 0;
+        for (var j2 = 0; j2 < dim; j2++){ cen[j2] /= n; norm += cen[j2] * cen[j2]; }
+        norm = Math.sqrt(norm) || 1;
+        for (var j3 = 0; j3 < dim; j3++) cen[j3] /= norm;
+        anchors[k] = cen;
+        cursor += n;
+      });
+      AI_SEM.extractor = ext;
+      AI_SEM.anchors = anchors;
+      AI_SEM.status = 'ready';
+      AI_SEM.progress = 100;
+      aiSetProgress(100, 'AI 已就绪');
+      return true;
+    })();
+    var stall = new Promise(function(_, reject){
+      AI_SEM.watch = setInterval(function(){
+        if (AI_SEM.status !== 'loading'){ clearInterval(AI_SEM.watch); return; }
+        if (Date.now() - (AI_SEM.lastTick || Date.now()) > 180000){
+          clearInterval(AI_SEM.watch);
+          reject(new Error('模型下载超时'));
+        }
+      }, 10000);
+    });
+    AI_SEM.task = Promise.race([work, stall]).catch(async function(err){
+      if (AI_SEM.watch) clearInterval(AI_SEM.watch);
+      if (!AI_SEM.retried){
+        AI_SEM.retried = true;
+        AI_SEM.status = 'idle';
+        AI_SEM.task = null;
+        aiSetProgress(Math.max(6, AI_SEM.progress || 6), '网络有点慢，正在重试一次…');
+        return await aiLoad();
+      }
+      AI_SEM.status = 'failed';
+      AI_SEM.error = (err && err.message) ? err.message : String(err);
+      AI_SEM.task = null;
+      AI_SEM.enabled = false;
+      try { localStorage.setItem('tf_ai_sem', '0'); } catch(e){}
+      aiSyncToggle();
+      var box = document.getElementById('aiProgress');
+      if (box) box.hidden = true;
+      var ta = document.getElementById('customInput');
+      customUI.error = 'AI 模型这次没加载成功，已用本地解析；网络好时可以再点开试一次。';
+      var errEl = document.getElementById('customError');
+      if (errEl) errEl.textContent = customUI.error;
+      if (ta) focusQuiet(ta);
+      return null;
+    });
+    return AI_SEM.task;
+  }
+  async function aiDimScores(text){
+    if (!aiReady()) return null;
+    var out = await AI_SEM.extractor([text], { pooling:'mean', normalize:true });
+    var dim = out.dims[out.dims.length - 1];
+    var vec = Array.prototype.slice.call(out.data, 0, dim);
+    var sims = {};
+    var mean = 0;
+    DIM_ORDER.forEach(function(k){ sims[k] = cosineSim(vec, AI_SEM.anchors[k]); mean += sims[k]; });
+    mean /= DIM_ORDER.length;
+    var v = 0;
+    DIM_ORDER.forEach(function(k){ v += Math.pow(sims[k] - mean, 2); });
+    var sd = Math.sqrt(v / DIM_ORDER.length) || 1;
+    var boost = {}, top = null, topSim = -2;
+    DIM_ORDER.forEach(function(k){
+      var z = (sims[k] - mean) / sd;
+      var b = (z - 0.3) * 0.6;
+      if (sims[k] < 0.42) b = 0;
+      boost[k] = Math.max(0, Math.min(1.1, b));
+      if (sims[k] > topSim){ topSim = sims[k]; top = k; }
+    });
+    return { scores:sims, boost:boost, top:(topSim >= 0.45 ? top : null), used:true };
+  }
+  var STRONG_NEG_RE = /(不喜欢|不想|不愿意|不爱|不太喜欢|讨厌|受不了|懒得|不敢|不擅长|不会做|躲|抗拒|排斥|没兴趣|没感觉|提不起劲)/;
+  function aiNegationFlip(text, base){
+    var t = String(text || '');
+    if (!STRONG_NEG_RE.test(t)) return false;
+    var clauses = base.clauses || [];
+    var turnedPositive = false;
+    for (var i = 0; i < clauses.length; i++){
+      if (clauses[i].contrast && /(喜欢|擅长|能|会|愿意|享受|开心|有劲|上瘾|兴奋)/.test(clauses[i].text)){ turnedPositive = true; break; }
+    }
+    if (turnedPositive) return false;
+    var sent = base.sentiment || { pos:0, neg:0 };
+    return sent.neg >= sent.pos * 0.6;
+  }
+  function analyzeFreeText(text, ctx, aiResult){
     var base = analyzeTextBase(text);
+    if (aiResult && aiResult.boost){
+      var flip = aiNegationFlip(text, base);
+      DIM_ORDER.forEach(function(k){
+        var add = aiResult.boost[k] || 0;
+        if (add <= 0) return;
+        if (flip || (base.dimNeg[k] || 0) >= 0.2) base.dimNeg[k] = (base.dimNeg[k] || 0) + add * 0.9;
+        else base.dimPos[k] += add;
+      });
+      aiResult.negated = flip;
+      base.ai = aiResult;
+    }
     var anchor = computeAnchorInfo(text, ctx);
     if (ctx.mode === 'pair' && ctx.q && ctx.q.a && ctx.q.b){
       if (anchor.a > 0) base.dimPos[ctx.q.a.dim] += anchor.a;
@@ -1721,6 +1898,16 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       _base: base
     };
     a = decorateAnalysis(a, ctx);
+    if (aiResult && aiResult.used){
+      a.aiUsed = true;
+      a.engine = 'ai';
+      var aiTail = aiResult.negated ? '（AI 结合否定语气理解）' : '（已结合本机 AI 语义理解）';
+      if (a.summary && a.summary.indexOf('AI') === -1){
+        a.summary = a.summary.replace(/。$/, '') + aiTail;
+      }
+    } else {
+      a.engine = 'local';
+    }
     delete a._sentiment;
     delete a._anchor;
     delete a._base;
@@ -2173,16 +2360,22 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         '</div>' +
         '<div class="custom-actions">' +
           '<button type="button" class="btn btn-primary btn-sm" data-action="custom-analyze">分析这句话 <span class="arrow" aria-hidden="true">→</span></button>' +
-          '<span class="custom-privacy">本地语义引擎解析，不上传文字</span>' +
+          '<span class="custom-privacy">本地解析，不上传文字</span>' +
         '</div>' +
+        '<div class="ai-box">' +
+          '<button type="button" class="ai-toggle" data-action="ai-toggle" aria-pressed="' + (AI_SEM.enabled ? 'true' : 'false') + '"><span class="ai-dot" aria-hidden="true"></span>AI 语义增强：' + (AI_SEM.enabled ? '开' : '关') + '</button>' +
+          '<span class="ai-note">开启后在本机跑一个小型中文语言模型来理解你写的话，比关键词匹配更接近人读；首次约 24MB，之后走缓存、可离线，文字依然不上传。</span>' +
+        '</div>' +
+        '<div class="ai-progress" id="aiProgress"' + (AI_SEM.status === 'loading' ? '' : ' hidden') + '><div class="ai-bar"><i id="aiBar" style="width:' + Math.max(3, Math.round(AI_SEM.progress || 0)) + '%"></i></div><span id="aiProgressText">AI 模型加载中 ' + Math.round(AI_SEM.progress || 0) + '%</span></div>' +
       '</div>';
     }
 
     var noDims = ctx.mode === 'pair' && (!a.dims || !a.dims.length);
     var toneOnly = ctx.mode === 'scale' && (!a.dims || !a.dims.length);
+    var badgeText = a.aiUsed ? 'AI 语义 + 本地引擎' : '本地语义引擎';
     var badge = noDims
       ? '<span class="cp-badge is-warn">没读出明确信号</span>'
-      : (toneOnly ? '<span class="cp-badge is-warn">本地语义引擎 · 按语气估算</span>' : '<span class="cp-badge">本地语义引擎</span>');
+      : (toneOnly ? '<span class="cp-badge is-warn">' + badgeText + ' · 按语气估算</span>' : '<span class="cp-badge">' + badgeText + '</span>');
     var summaryHtml = '<p class="cp-summary">' + escHtml(a.summary || '') + '</p>';
     if (ctx.mode === 'scale' && !noDims){
       summaryHtml = '<p class="cp-summary"><b>这句话对你来说大约是 ' + a.estimate + ' / 5（' + SCALE_LABELS[a.estimate] + '）。</b>' + escHtml(a.summary || '') + '</p>';
@@ -2204,6 +2397,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       summaryHtml +
       '<p class="cp-effect"><b>怎么计入：</b>' + countLineForAnalysis(a, ctx) + '</p>' +
       '<div class="cp-actions">' + actions + '</div>' +
+      '<div class="ai-progress" id="aiProgress"' + (customUI.aiPending ? '' : ' hidden') + '><div class="ai-bar"><i id="aiBar" style="width:' + Math.max(3, Math.round(AI_SEM.progress || 0)) + '%"></i></div><span id="aiProgressText">AI 正在读取这句话…</span></div>' +
     '</div>';
   }
   function rerenderCustomView(){
@@ -2238,6 +2432,22 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     rerenderCustomView();
     focusQuiet(refs.quiz.querySelector('.q-title'));
   }
+  function toggleAiSem(){
+    AI_SEM.enabled = !AI_SEM.enabled;
+    try { localStorage.setItem('tf_ai_sem', AI_SEM.enabled ? '1' : '0'); } catch(e){}
+    var box = document.getElementById('aiProgress');
+    if (!AI_SEM.enabled){
+      if (box) box.hidden = true;
+      aiSyncToggle();
+      return;
+    }
+    if (AI_SEM.status === 'failed'){ AI_SEM.status = 'idle'; AI_SEM.task = null; }
+    aiSyncToggle();
+    if (!aiReady() && AI_SEM.status !== 'loading') aiLoad();
+    if (box) box.hidden = false;
+    if (AI_SEM.status === 'ready') aiSetProgress(100, 'AI 已就绪');
+    else aiSetProgress(Math.max(4, AI_SEM.progress || 4), 'AI 模型加载中，可以边写边等…');
+  }
   function analyzeCustomPanel(){
     if (state.view !== 'quiz' || state.locked) return;
     if (state.calib.active && state.calib.locked) return;
@@ -2256,8 +2466,45 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     if (text.length > 120) text = text.slice(0, 120);
     customUI.text = text;
     customUI.error = '';
-    customUI.analysis = analyzeFreeText(text, { mode:ctx.mode, q:ctx.q, allowed:ctx.allowed || null });
+    var ctxObj = { mode:ctx.mode, q:ctx.q, allowed:ctx.allowed || null };
+    customUI.analysis = analyzeFreeText(text, ctxObj);
+    customUI.aiPending = !!AI_SEM.enabled;
     customUI.stage = 'preview';
+    rerenderCustomView();
+    if (AI_SEM.enabled) aiUpgradeAnalysis(text, ctxObj);
+  }
+  var aiUpgradeToken = 0;
+  async function aiUpgradeAnalysis(text, ctxObj){
+    var token = ++aiUpgradeToken;
+    if (!aiReady()){
+      var bar = document.getElementById('aiProgress');
+      if (bar) bar.hidden = false;
+      aiSetProgress(Math.max(4, AI_SEM.progress || 4), 'AI 模型加载中，先用本地结果给你看…');
+      if (AI_SEM.status !== 'loading') aiLoad();
+    } else {
+      aiSetProgress(100, 'AI 正在读取这句话…');
+    }
+    var box0 = document.getElementById('aiProgress');
+    if (box0) box0.hidden = false;
+    try { await (AI_SEM.task || Promise.resolve(true)); } catch(e){}
+    if (token !== aiUpgradeToken) return;
+    if (!aiReady()){
+      customUI.aiPending = false;
+      var b1 = document.getElementById('aiProgress');
+      if (b1) b1.hidden = true;
+      rerenderCustomView();
+      return;
+    }
+    aiSetProgress(100, 'AI 正在读取这句话…');
+    var res = null;
+    try { res = await aiDimScores(text); } catch(e){ res = null; if (window.console) console.warn('[AI 语义] 推理失败', e); }
+    if (token !== aiUpgradeToken) return;
+    customUI.aiPending = false;
+    var box = document.getElementById('aiProgress');
+    if (box) box.hidden = true;
+    if (!res) return;
+    if (customUI.stage !== 'preview' || customUI.text !== text) return;
+    customUI.analysis = analyzeFreeText(text, ctxObj, res);
     rerenderCustomView();
   }
   function editCustomPanel(){
@@ -2292,6 +2539,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       confidence: a.confidence || 'low',
       summary: neutral && ctx.mode === 'pair' ? '未识别出明确天赋倾向，按中性记录。' : (a.summary || ''),
       polarity: a.polarity || 'neutral',
+      ai: !!a.aiUsed,
       countInScore: ctx.mode === 'scale' ? true : (dims.length > 0 && !neutral),
       questionIndex: ctx.isCalib ? state.calib.index : state.qIndex
     };
@@ -2318,6 +2566,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         negDims: (ans.negDims || []).slice(),
         confidence: ans.confidence || 'low',
         summary: ans.summary || '',
+        aiUsed: !!ans.ai,
         polarity: ans.polarity || 'neutral',
         countInScore: ans.countInScore !== false,
         estimate: ans.estimate,
@@ -2903,6 +3152,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       return '<article class="cr-item">' +
         '<div class="cr-meta">' +
           '<span class="cr-tag' + (ans.mode === 'calib' ? ' is-calib' : '') + '">' + it.label + ' · ' + it.code + '</span>' +
+          (ans.ai ? '<span class="cr-tag is-ai">AI 语义</span>' : '') +
           '<span class="cr-q">' + escHtml(it.prompt) + '</span>' +
         '</div>' +
         '<blockquote class="cr-quote">“' + escHtml(ans.text) + '”</blockquote>' +
@@ -2919,7 +3169,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         '</div>' +
         '<span class="cr-count">' + countDesc + '</span>' +
       '</div>' +
-      '<p class="cr-intro">下面是本地语义引擎对每句话的解析和计分方式。它会综合口语词库、否定与转折、程度词、题目选项呼应和语义原型匹配来推断；如果你觉得理解偏了，可以重新测一次并换一种更具体的说法。</p>' +
+      '<p class="cr-intro">下面是本机对每句话的解析和计分方式：综合口语词库、否定与转折、程度词、题目选项呼应和语义原型匹配来推断；开启过 AI 语义增强的回答，还会叠加小型语言模型的语义相似度（标有「AI 语义」）。如果你觉得理解偏了，可以重新测一次并换一种更具体的说法。</p>' +
       '<div class="cr-list">' + listHtml + '</div>' +
     '</div>';
   }
@@ -3233,6 +3483,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     }
     else if (action === 'custom-close') closeCustomPanel();
     else if (action === 'custom-analyze') analyzeCustomPanel();
+    else if (action === 'ai-toggle') toggleAiSem();
     else if (action === 'custom-edit') editCustomPanel();
     else if (action === 'custom-confirm') confirmCustomPanel(false);
     else if (action === 'custom-confirm-neutral') confirmCustomPanel(true);
