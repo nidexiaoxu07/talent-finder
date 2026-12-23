@@ -236,6 +236,8 @@ h1,h2,h3,h4,p,ul{margin-top:0}
 .cp-badge.is-warn{background:#FEF0C7;color:#7A4105;border-color:#D9A441}
 .cp-conf{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
 .cp-quote{margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--ink);background:rgba(244,239,227,.7);border-radius:0 12px 12px 0;font-size:15px;line-height:1.65;color:var(--ink);word-break:break-word}
+.cp-slang{margin:-4px 0 12px;font-size:12px;line-height:1.7;color:var(--ink-2);background:rgba(217,242,107,.28);border:1px dashed rgba(23,26,32,.28);border-radius:10px;padding:7px 10px;word-break:break-word}
+.cp-slang b{color:var(--ink);font-weight:700}
 .cp-block-label{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);margin:0 0 7px}
 .cp-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
 .cp-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border:1px solid rgba(23,26,32,.2);border-radius:999px;background:var(--paper);font-size:12px;font-weight:600;line-height:1.4}
@@ -416,6 +418,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 .cr-tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--ink);color:var(--paper)}
 .cr-tag.is-calib{background:var(--signal);color:var(--ink)}
 .cr-tag.is-ai{background:var(--lime);color:var(--ink);border:1px solid var(--ink)}
+.cr-tag.is-slang{background:rgba(23,26,32,.08);color:var(--ink-2);border:1px dashed rgba(23,26,32,.35)}
 .cr-q{font-size:12px;color:var(--ink-3);line-height:1.5}
 .cr-quote{margin:0 0 10px;font-size:14px;line-height:1.7;color:var(--ink);word-break:break-word}
 .cr-read{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -664,6 +667,10 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           <details>
             <summary>自己写的答案会怎么理解、怎么计分？</summary>
             <p>系统先在你的本机用规则引擎解析：按标点和“但是 / 不过 / 虽然”等把话拆成小句，理解转折后的重点、否定指向和程度强弱，再结合口语词库、当前题目选项的呼应和一组语义原型句做匹配。你还可以在答题时打开「AI 语义增强」：浏览器会加载一个小型中文语言模型（约 24MB，只需一次），把你说的话转成语义向量，和六个方向的原型句比较相似度，再和规则结果合并计分，理解会更接近人读。两者都在本机运行，不联网、不上传文字。提交前会先给你看“我读到了什么”，结果页也会列出每一条自定义回答是怎么计入的。</p>
+          </details>
+          <details>
+            <summary>用谐音或者网络梗回答，能读懂吗？</summary>
+            <p>能读一部分。系统内置了一张网络用语和谐音梗对照表（比如 yyds、栓Q、蚌埠住了、尊嘟假嘟、我不李姐、躺平、摆烂、社恐、社牛、摸鱼、整活、拿捏、上分、破防），会先把它们翻成普通话再理解，否定用法（例如“不想摆烂”）会反着算；解析预览里会显示“识别到网络用语”，你能看到它翻成了什么。开启 AI 语义增强后模型学的是通用中文，新出现的小众梗它可能不认识——遇到这种情况，补一句大白话最稳。</p>
           </details>
           <details>
             <summary>结果会保存吗？会上传吗？</summary>
@@ -1839,8 +1846,78 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     var sent = base.sentiment || { pos:0, neg:0 };
     return sent.neg >= sent.pos * 0.6;
   }
+  /* ===== 网络用语 / 谐音梗归一化 ===== */
+  var SLANG_RULES = [
+    { re:/yyds|永远的神|绝绝子|泰裤辣|太酷啦|牛逼|牛批|牛蛙|666+|太强了|无敌了|skr/gi, to:'特别厉害，我很佩服很喜欢', dims:{ express:0.5, creative:0.3 } },
+    { re:/栓q|栓Q|3q|thank\s*you/gi, to:'无奈地说谢谢，有点无语', dims:{ express:0.2 } },
+    { re:/蚌埠住了|绷不住了|蚌埠住/gi, to:'忍不住笑出来，情绪上来了', dims:{ empathy:0.35, express:0.2 } },
+    { re:/尊嘟假嘟|尊嘟|假嘟/g, to:'真的假的' },
+    { re:/我不李姐|我不理解|理解不了/g, to:'我不理解，想不通' },
+    { re:/雨女无瓜/g, to:'和你没关系' },
+    { re:/夺笋|多损/g, to:'很损，爱开玩笑' , dims:{ express:0.3 } },
+    { re:/耗子尾汁/g, to:'好自为之' },
+    { re:/芭比q了|芭比Q了|barbecue了/gi, to:'完蛋了，搞砸了', dims:{ execute:-0.35 } },
+    { re:/emo了|emo|抑郁了/gi, to:'情绪低落，没什么精神', dims:{ execute:-0.2 } },
+    { re:/破防了|破防/g, to:'被触动，情绪一下子上来了', dims:{ empathy:0.4 } },
+    { re:/躺平|摆烂|开摆/, to:'不想努力，没什么干劲，随便应付', toNeg:'不想放弃，还想再努力一下', dims:{ execute:-1 } },
+    { re:/摸鱼/g, to:'偷懒，不太想干活', toNeg:'认真干活，不偷懒', dims:{ execute:-0.6 } },
+    { re:/社恐/g, to:'害怕和人打交道，社交时很紧张', dims:{ express:-1 } },
+    { re:/社牛/g, to:'很会和人打交道，不怕生', dims:{ express:1 } },
+    { re:/社死/g, to:'很尴尬，丢脸到想躲起来', dims:{ express:-0.3 } },
+    { re:/干饭人|干饭/g, to:'吃饭很积极，爱吃' },
+    { re:/打工人|牛马|搬砖/g, to:'为了生活辛苦干活挣钱', dims:{ execute:0.3 } },
+    { re:/整活/g, to:'搞新花样，爱玩创意', dims:{ creative:0.8 } },
+    { re:/抽象/g, to:'离谱，让人看不懂', dims:{ logic:-0.2 } },
+    { re:/拿捏/g, to:'能稳稳搞定，掌握得住', dims:{ execute:0.6, logic:0.2 } },
+    { re:/上分/g, to:'打游戏进步快，能赢', dims:{ hands:0.3, logic:0.2 } },
+    { re:/开黑/g, to:'和朋友一起打游戏', dims:{ express:0.3 } },
+    { re:/抄作业/g, to:'照着别人的做', dims:{ logic:-0.2, execute:-0.2 } },
+    { re:/上头/g, to:'特别着迷，停不下来' },
+    { re:/下头/g, to:'突然就没兴趣了', toNeg:'一直很有兴趣' },
+    { re:/awsl/gi, to:'太可爱了，被萌到了', dims:{ empathy:0.4 } },
+    { re:/xswl|笑死/gi, to:'很好笑', dims:{ express:0.2 } },
+    { re:/u1s1|有一说一/g, to:'客观地说', dims:{ logic:0.4 } },
+    { re:/寄了|gg了/gi, to:'完了，没戏了', dims:{ execute:-0.4 } },
+    { re:/city不city|太city了|洋气/g, to:'很时髦，很洋气', dims:{ creative:0.4 } },
+    { re:/退退退/g, to:'想把它赶走，很抗拒' },
+    { re:/集美/g, to:'姐妹' },
+    { re:/润了|run了/gi, to:'走了，换环境' }
+  ];
+  var SLANG_NEG_BEFORE_RE = /(不|没|别|拒绝|讨厌|受不了|懒得|从不|根本)/;
+  function normalizeSlang(text){
+    var out = String(text || '');
+    var hits = [];
+    var tweaks = {};
+    SLANG_RULES.forEach(function(rule){
+      var s = out;
+      if (!rule.re.test(s)) return;
+      rule.re.lastIndex = 0;
+      out = s.replace(rule.re, function(m){
+        var off = arguments[arguments.length - 2];
+        var before = s.slice(Math.max(0, off - 4), off);
+        var negated = SLANG_NEG_BEFORE_RE.test(before);
+        var target = negated ? (rule.toNeg || ('不' + rule.to)) : rule.to;
+        hits.push({ raw:m, to:target, negated:negated });
+        if (rule.dims){
+          Object.keys(rule.dims).forEach(function(k){
+            var w = rule.dims[k] * (negated ? -1 : 1) * 0.8;
+            tweaks[k] = (tweaks[k] || 0) + w;
+          });
+        }
+        return ' ' + target + ' ';
+      });
+    });
+    return { text:out, hits:hits, tweaks:tweaks };
+  }
   function analyzeFreeText(text, ctx, aiResult){
-    var base = analyzeTextBase(text);
+    var slang = normalizeSlang(text);
+    var base = analyzeTextBase(slang.text);
+    Object.keys(slang.tweaks).forEach(function(k){
+      var w = slang.tweaks[k];
+      if (w > 0) base.dimPos[k] = (base.dimPos[k] || 0) + w;
+      else base.dimNeg[k] = (base.dimNeg[k] || 0) + (-w);
+    });
+    if (slang.hits.length) base.slang = slang;
     if (aiResult && aiResult.boost){
       var flip = aiNegationFlip(text, base);
       DIM_ORDER.forEach(function(k){
@@ -1898,6 +1975,9 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       _base: base
     };
     a = decorateAnalysis(a, ctx);
+    if (slang.hits.length){
+      a.slang = slang.hits.map(function(h){ return { raw:h.raw, to:h.to, negated:!!h.negated }; });
+    }
     if (aiResult && aiResult.used){
       a.aiUsed = true;
       a.engine = 'ai';
@@ -2336,6 +2416,13 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     });
     return html ? '<div class="cp-chips">' + html + '</div>' : '';
   }
+  function slangHtml(a){
+    if (!a.slang || !a.slang.length) return '';
+    var items = a.slang.slice(0, 3).map(function(h){
+      return '「' + escHtml(h.raw) + '」→ ' + escHtml(h.to);
+    });
+    return '<p class="cp-slang"><b>识别到网络用语：</b>' + items.join('；') + (a.slang.length > 3 ? ' 等' : '') + '</p>';
+  }
   function customPanelHtml(ctx){
     var a = customUI.analysis;
     var openHtml = '<div class="quiz-custom" id="customPanel">';
@@ -2393,6 +2480,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       '</div>' +
       '<div class="cp-top" tabindex="-1">' + badge + '<span class="cp-conf">可信度：' + confidenceLabel(a) + '</span></div>' +
       '<blockquote class="cp-quote">“' + escHtml(a.text) + '”</blockquote>' +
+      slangHtml(a) +
       analysisChipsHtml(a, ctx) +
       summaryHtml +
       '<p class="cp-effect"><b>怎么计入：</b>' + countLineForAnalysis(a, ctx) + '</p>' +
@@ -2497,7 +2585,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     }
     aiSetProgress(100, 'AI 正在读取这句话…');
     var res = null;
-    try { res = await aiDimScores(text); } catch(e){ res = null; if (window.console) console.warn('[AI 语义] 推理失败', e); }
+    try { res = await aiDimScores(normalizeSlang(text).text); } catch(e){ res = null; if (window.console) console.warn('[AI 语义] 推理失败', e); }
     if (token !== aiUpgradeToken) return;
     customUI.aiPending = false;
     var box = document.getElementById('aiProgress');
@@ -2540,6 +2628,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       summary: neutral && ctx.mode === 'pair' ? '未识别出明确天赋倾向，按中性记录。' : (a.summary || ''),
       polarity: a.polarity || 'neutral',
       ai: !!a.aiUsed,
+      slang: (a.slang || []).map(function(h){ return { raw:h.raw, to:h.to }; }),
       countInScore: ctx.mode === 'scale' ? true : (dims.length > 0 && !neutral),
       questionIndex: ctx.isCalib ? state.calib.index : state.qIndex
     };
@@ -2567,6 +2656,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         confidence: ans.confidence || 'low',
         summary: ans.summary || '',
         aiUsed: !!ans.ai,
+        slang: deepCopy(ans.slang || []),
         polarity: ans.polarity || 'neutral',
         countInScore: ans.countInScore !== false,
         estimate: ans.estimate,
@@ -3153,6 +3243,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         '<div class="cr-meta">' +
           '<span class="cr-tag' + (ans.mode === 'calib' ? ' is-calib' : '') + '">' + it.label + ' · ' + it.code + '</span>' +
           (ans.ai ? '<span class="cr-tag is-ai">AI 语义</span>' : '') +
+          (ans.slang && ans.slang.length ? '<span class="cr-tag is-slang">网络用语</span>' : '') +
           '<span class="cr-q">' + escHtml(it.prompt) + '</span>' +
         '</div>' +
         '<blockquote class="cr-quote">“' + escHtml(ans.text) + '”</blockquote>' +
