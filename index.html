@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>天赋探测器 1.2.0｜打开就能用：24 道题 + 自定义补充，本机 AI 读懂你的话</title>
-<meta name="description" content="完全免费、不收费、不用于盈利。打开网页就能测，不用下载、不用注册。24 道题，约 5 分钟。把直觉选择、日常行为、能量信号放在一起，选项不合适还能自己写一句；可开启本机 AI 语义增强（小型中文语言模型，离线运行、不上传文字）。">
-<meta property="og:title" content="天赋探测器｜24 道题找到你的天赋组合">
-<meta property="og:description" content="完全免费、不收费、不用于盈利。直觉选择 × 日常行为 × 能量信号，约 5 分钟测出你的天赋倾向；选项不合适还能自己写，本机 AI 语义增强读懂你的话。">
+<title>天赋探测器 1.3.0｜24 道题 + 11 类做法解析，免费打开就能测</title>
+<meta name="description" content="完全免费、不收费、不用于盈利。打开网页就能测，不用下载、不用注册。24 道题，约 5 分钟；新增 11 类做法解析、跳过选项、结果海报和双人对比。选项不合适可以自己写，也可以直接选「都不像我 / 没发生过 / 我也不会」；可开启本机 AI 语义增强（离线运行、不上传文字）。">
+<meta property="og:title" content="天赋探测器 1.3.0｜24 道题找到你的天赋组合">
+<meta property="og:description" content="完全免费、不收费、不用于盈利。直觉选择 × 日常行为 × 能量信号，约 5 分钟测出你的天赋倾向；新增做法解析、跳过选项、结果海报和双人对比。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F4EFE3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23171A20'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23D9F26B' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FF5B2E'/%3E%3C/svg%3E">
@@ -513,14 +513,52 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+  /* ===== 1.3.0 行为层 / 快捷出口 / 画像 ===== */
+  .quick-exits{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .qe-label{font-size:12px;color:var(--muted,#6b6f76)}
+  .qe-chip{border:1px dashed rgba(23,26,32,.28);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+  .qe-chip:hover{border-style:solid;background:rgba(217,242,107,.35)}
+  .cp-behavior{margin:10px 0 0;font-size:14px;line-height:1.6;color:inherit}
+  .cp-behavior b{font-weight:700}
+  .cp-behavior span{display:block;font-size:12.5px;color:var(--muted,#6b6f76);margin-top:2px}
+  .profile-panel{margin:22px 0 8px;padding:20px;border:1.5px solid var(--ink,#171A20);border-radius:18px;background:rgba(255,255,255,.55)}
+  .pf-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+  .pf-kicker{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#6b6f76)}
+  .pf-count{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(23,26,32,.08)}
+  .profile-panel h2{margin:10px 0 8px;font-size:24px;line-height:1.2}
+  .pf-line{margin:0 0 12px;font-size:15px;line-height:1.7}
+  .pf-tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+  .pf-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--lime,#D9F26B);border:1px solid rgba(23,26,32,.18);font-size:12.5px}
+  .pf-tag em{font-style:normal;opacity:.65;font-size:11px}
+  .pf-tag.is-skip{background:rgba(23,26,32,.06);color:var(--muted,#6b6f76)}
+  .pf-note{margin:0;font-size:12px;color:var(--muted,#6b6f76);line-height:1.6}
+
+  /* ===== 1.3.0 海报 / 对比弹层 ===== */
+  body.tf-modal-open{overflow:hidden}
+  .tf-modal{position:fixed;inset:0;z-index:9999;background:rgba(17,19,24,.72);display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto}
+  .tf-modal-card{width:min(560px,100%);background:#F7F3E8;color:#171A20;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+  .tf-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(23,26,32,.12)}
+  .tf-modal-title{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#6B6F76}
+  .tf-modal-close{border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:#171A20;padding:0 4px}
+  .tf-modal-body{padding:18px}
+  .tf-modal-h{margin:0 0 12px;font-size:22px}
+  .tf-modal-img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(23,26,32,.15)}
+  .tf-modal-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .tf-modal-hint{font-size:12px;color:#6B6F76}
+  .tf-modal-p{margin:0 0 12px;font-size:14px;line-height:1.6;color:#3c4046}
+  .cmp-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;word-break:break-all;background:#fff;border:1px dashed rgba(23,26,32,.25);border-radius:10px;padding:10px;max-height:96px;overflow:auto}
+  .cmp-input{width:100%;box-sizing:border-box;margin-top:12px;border:1.5px solid rgba(23,26,32,.2);border-radius:12px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;resize:vertical}
+  .cmp-error{margin:6px 0 0;font-size:12.5px;color:#b3261e}
+  @media(max-width:520px){ .tf-modal{padding:12px 8px} .tf-modal-body{padding:14px} }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand" aria-label="天赋探测器 1.2.0">
+  <div class="brand" aria-label="天赋探测器 1.3.0">
     <span class="brand-mark" aria-hidden="true"></span>
     <span>天赋探测器</span>
-    <span class="brand-ver">1.2.0</span>
+    <span class="brand-ver">1.3.0</span>
   </div>
   <div class="top-meta"><i aria-hidden="true"></i>24 道题 · 约 5 分钟</div>
 </header>
@@ -672,7 +710,11 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           </details>
           <details>
             <summary>自己写的答案会怎么理解、怎么计分？</summary>
-            <p>系统先在你的本机用规则引擎解析：按标点和“但是 / 不过 / 虽然”等把话拆成小句，理解转折后的重点、否定指向和程度强弱，再结合口语词库、当前题目选项的呼应和一组语义原型句做匹配。你还可以在答题时打开「AI 语义增强」：浏览器会加载一个小型中文语言模型（约 24MB，只需一次），把你说的话转成语义向量，和六个方向的原型句比较相似度，再和规则结果合并计分，理解会更接近人读。两者都在本机运行，不联网、不上传文字。提交前会先给你看“我读到了什么”，结果页也会列出每一条自定义回答是怎么计入的。</p>
+            <p>系统先在你的本机解析：按标点和“但是 / 不过 / 虽然”等把话拆成小句，理解转折后的重点、否定指向和程度强弱；再把你写的话归到 11 类做法（独立分析、借鉴经验、动手试错、转交授权、工具放大、社交扩散、退出回避、情绪调节、没发生、不会、无感）。如果读到「没发生 / 不会 / 都不像我」，会直接跳过，不硬算成分数；其余做法会按权重补进对应的天赋倾向。打开「AI 语义增强」后，浏览器会加载一个小型中文语言模型（约 24MB，只需一次），按语义相似度再做一次分类，理解更接近人读。两者都在本机运行，不上传文字。提交前会先给你看“我读到了什么”，结果页也会列出每一条自定义回答是怎么计入的。</p>
+          </details>
+          <details>
+            <summary>选项都不像我，或者这事没发生过，怎么办？</summary>
+            <p>每题下面有三个快捷出口：「都不像我」「没发生过」「我也不会」。点一下就当跳过：不计入天赋分，只在结果页记一条偏好或能力边界。结果页会显示本次有效题数；跳过太多会提示样本不足。你不用为了做题硬编一个答案。</p>
           </details>
           <details>
             <summary>用谐音或者网络梗回答，能读懂吗？</summary>
@@ -709,7 +751,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     <p><strong>本工具完全免费、不收费，也不用于盈利。</strong>测试结果仅供自我探索和娱乐参考，不构成心理诊断、医疗建议或职业测评。如遇任何第三方以本工具名义收费，请勿支付。</p>
   </div>
   <div class="site-footer-row">
-    <span>天赋探测器 1.2.0 · 本地解析，不收集你的答案</span>
+    <span>天赋探测器 1.3.0 · 本地解析，不收集你的答案</span>
     <span>天赋是倾向 × 练习 × 机会</span>
   </div>
 </footer>
@@ -1151,7 +1193,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     ],
     express: [
       ['表达',.85],['沟通',.85],['说服',.95],['解释',.75],['讲清',.9],['讲明',.85],['讲给',.85],['讲解',.8],
-      ['讲述',.75],['讲道理',.6],['说话',.65],['聊天',.45],['聊得来',.65],['分享',.55],['安利',.65],['推荐给',.55],
+      ['讲述',.75],['讲道理',.6],['说话',.65],['聊天',.45],['聊得来',.65],['分享',.18],['安利',.2],['推荐给',.2],
       ['写作',.8],['写文章',.85],['写下来',.65],['文案',.75],['演讲',.9],['主持',.75],['直播',.6],['口才',.9],
       ['教学',.75],['教别人',.85],['教人',.75],['讲课',.8],['汇报',.65],['谈判',.8],['提问',.45],['复述',.55],
       ['交流',.6],['辩论',.8],['输出',.55],['通俗',.65],['大白话',.65],['讲出来',.8],['说出来',.75],['写出来',.7],
@@ -1255,7 +1297,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     empathy: [
       ['心细',.75],['体贴',.85],['暖心',.75],['会关心人',.8],['懂别人',.8],['有同理心',.95],['同理心',.95],
       ['站别人角度',.85],['会安慰人',.9],['安慰人',.9],['哄人开心',.75],['开导别人',.75],['倾听者',.85],['愿意听',.7],
-      ['会听',.7],['听人倾诉',.85],['倾诉',.6],['找我说心事',.8],['找我诉苦',.8],['找我聊天',.55],['人缘好',.65],
+      ['会听',.7],['听人倾诉',.85],['倾诉',.2],['找我说心事',.8],['找我诉苦',.8],['找我聊天',.55],['人缘好',.65],
       ['大家喜欢找我',.55],['会看脸色',.85],['看脸色',.8],['有眼力见',.85],['会来事',.8],['照顾人',.75],['会照顾',.75],
       ['带小孩',.55],['带娃',.55],['哄小孩',.65],['对孩子有耐心',.7],['有耐心',.6],['察言观色',.9],['察觉情绪',.9],
       ['情绪变化',.85],['共情能力',.95],['容易感动',.55],['心软',.6],['看不得别人难过',.8],['替别人着想',.85],
@@ -1837,7 +1879,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       boost[k] = Math.max(0, Math.min(1.1, b));
       if (sims[k] > topSim){ topSim = sims[k]; top = k; }
     });
-    return { scores:sims, boost:boost, top:(topSim >= 0.45 ? top : null), used:true };
+    return { scores:sims, boost:boost, top:(topSim >= 0.45 ? top : null), used:true, vec:vec };
   }
   var STRONG_NEG_RE = /(不喜欢|不想|不愿意|不爱|不太喜欢|讨厌|受不了|懒得|不敢|不擅长|不会做|躲|抗拒|排斥|没兴趣|没感觉|提不起劲)/;
   function aiNegationFlip(text, base){
@@ -1915,6 +1957,147 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     });
     return { text:out, hits:hits, tweaks:tweaks };
   }
+  var BEHAVIOR_LABELS = {
+    "ind":{name:"独立分析", short:"析", desc:"自己研究规则、拆结构、找原因", dims:{"logic": 0.45}, skip:false},
+    "bor":{name:"借鉴经验", short:"借", desc:"找攻略、看教程、问人、套模板", dims:{"logic": 0.3, "execute": 0.1}, skip:false},
+    "hnd":{name:"动手试错", short:"手", desc:"直接上手、边做边改、实践", dims:{"hands": 0.55}, skip:false},
+    "dlg":{name:"转交授权", short:"派", desc:"交给别人、找人帮忙、分工", dims:{"execute": 0.3}, skip:false},
+    "tol":{name:"工具放大", short:"器", desc:"用 AI、软件、自动化", dims:{"execute": 0.3}, skip:false},
+    "shr":{name:"社交扩散", short:"传", desc:"分享、安利、推荐给别人", dims:{"express": 0.18}, skip:false},
+    "wdr":{name:"退出回避", short:"退", desc:"不参加、拖着、摆烂", dims:{}, skip:true},
+    "emo":{name:"情绪调节", short:"调", desc:"自己消化、等对方哄、找人聊", dims:{}, skip:false},
+    "noh":{name:"没发生", short:"无", desc:"没遇到、没人找我、轮不到我", dims:{}, skip:true},
+    "can":{name:"不会", short:"否", desc:"不会、没学过、学不会", dims:{}, skip:true},
+    "neu":{name:"无感", short:"淡", desc:"不在意、就那样、没被触动", dims:{}, skip:true},
+  };
+  var BEHAVIOR_PROTOS = {"ind": ["多数时候，我自己琢磨背后的逻辑。", "遇到这种事，我先看整体结构再抠细节。", "真要说的话，我自己推一遍流程。", "我一般是先把来龙去脉理清。", "遇到这种事，我喜欢追根究底。", "遇到这种事，我喜欢先想明白再动手。", "多数时候，我自己把结构拆一遍。", "我一般是喜欢先想明白再动手。", "多数时候，我先把来龙去脉理清。", "多数时候，我把复杂的事拆成几步。", "我一般是习惯先列个框架再开始。", "真要说的话，我自己把结构拆一遍。", "真要说的话，我会先分析利弊再决定。", "遇到这种事，我自己查资料把原理搞懂。", "我一般是先把概念弄清楚。", "多数时候，我自己推一遍流程。", "多数时候，我先把概念弄清楚。", "我一般是先搞清楚目标条件和难点。", "遇到这种事，我先算清楚成本和收益。", "我一般是把复杂的事拆成几步。", "我一般是先想清楚为什么再做。", "我一般是喜欢追根究底。", "遇到这种事，我先比较几种做法的优劣。", "我一般是自己总结一套方法。", "真要说的话，我画个图理清关系。", "真要说的话，我自己琢磨背后的逻辑。", "真要说的话，我先算清楚成本和收益。", "多数时候，我先找出关键问题在哪。", "多数时候，我画个图理清关系。", "多数时候，我先搞清楚目标条件和难点。", "多数时候，我先想清楚为什么再做。", "遇到这种事，我会先分析利弊再决定。", "真要说的话，我先看整体结构再抠细节。", "真要说的话，我自己查资料把原理搞懂。", "遇到这种事，我自己总结一套方法。", "我一般是先比较几种做法的优劣。", "真要说的话，我先找出关键问题在哪。", "遇到这种事，我先把规则和数值研究透。", "真要说的话，我先把规则和数值研究透。", "遇到这种事，我习惯先列个框架再开始。"], "bor": ["我一般是找相似的成品参考。", "多数时候，我先找标准答案。", "遇到这种事，我先扒一个现成方案。", "真要说的话，我先扒一个现成方案。", "多数时候，我先参考同行的做法。", "多数时候，我跟着别人的步骤走。", "真要说的话，我先找标准答案。", "真要说的话，我找个模板套一下。", "多数时候，我找现成的教程跟着做。", "我一般是找案例照着改。", "真要说的话，我去论坛翻翻旧帖。", "多数时候，我先看说明书。", "遇到这种事，我找案例照着改。", "遇到这种事，我找个模板套一下。", "多数时候，我上视频网站看教学。", "多数时候，我让懂的人给我指条路。", "我一般是上视频网站看教学。", "遇到这种事，我先搜一圈攻略。", "遇到这种事，我找点经验贴看看。", "遇到这种事，我看看前人踩过什么坑。", "我一般是找有经验的朋友请教。", "真要说的话，我先参考同行的做法。", "遇到这种事，我问问懂行的人。", "我一般是先看说明书。", "真要说的话，我看看前人踩过什么坑。", "遇到这种事，我找有经验的朋友请教。", "多数时候，我看看别人是怎么弄的。", "我一般是看看别人是怎么弄的。", "我一般是找点经验贴看看。", "遇到这种事，我找相似的成品参考。", "我一般是跟着别人的步骤走。", "真要说的话，我先搜一圈攻略。", "我一般是问问懂行的人。", "多数时候，我照葫芦画瓢。", "我一般是先抄一遍再改。", "真要说的话，我让懂的人给我指条路。", "遇到这种事，我去论坛翻翻旧帖。", "多数时候，我先抄一遍再改。", "真要说的话，我找现成的教程跟着做。", "真要说的话，我照葫芦画瓢。"], "hnd": ["真要说的话，我一遍遍练。", "我一般是自己拆自己装。", "真要说的话，我喜欢自己鼓捣。", "多数时候，我先装一遍试试。", "多数时候，我一遍遍练。", "遇到这种事，我自己捣鼓明白。", "遇到这种事，我先跑起来再优化。", "遇到这种事，我摸着石头过河。", "遇到这种事，我反复试到会为止。", "真要说的话，我先做一遍再说。", "我一般是觉得动手比看更快。", "真要说的话，我反复试到会为止。", "遇到这种事，我直接上手试。", "我一般是边做边改。", "遇到这种事，我自己动手摸索。", "真要说的话，我直接上手试。", "多数时候，我边做边改。", "多数时候，我喜欢自己鼓捣。", "真要说的话，我动手做才有数。", "多数时候，我先试错再总结。", "多数时候，我照着实物摆弄。", "真要说的话，我先拆开看看。", "我一般是先试错再总结。", "多数时候，我先拆开看看。", "多数时候，我自己拆自己装。", "真要说的话，我摸着石头过河。", "遇到这种事，我在实践中找感觉。", "遇到这种事，我做坏了再重来。", "真要说的话，我在实践中找感觉。", "遇到这种事，我觉得动手比看更快。", "我一般是先跑起来再优化。", "多数时候，我动手做才有数。", "我一般是做坏了再重来。", "我一般是照着实物摆弄。", "我一般是先装一遍试试。", "多数时候，我先做一遍再说。", "遇到这种事，我试着做个小样。", "我一般是自己捣鼓明白。", "真要说的话，我试着做个小样。", "我一般是自己动手摸索。"], "dlg": ["遇到这种事，我把活分出去。", "真要说的话，我找人替我顶一下。", "我一般是请别人搭把手。", "我一般是找外援。", "我一般是让更合适的人上。", "多数时候，我交给靠谱的人。", "遇到这种事，我让专业的人来。", "遇到这种事，我让别人负责这块。", "我一般是找人合作完成。", "我一般是分给擅长的人。", "遇到这种事，我交给别人跟进。", "多数时候，我分工给别人。", "真要说的话，我把事情派出去。", "多数时候，我找人帮忙。", "我一般是交给团队处理。", "遇到这种事，我找个人一起弄。", "多数时候，我分给擅长的人。", "多数时候，我请别人搭把手。", "真要说的话，我找人帮忙。", "真要说的话，我交给更懂的人做。", "多数时候，我让有经验的人接手。", "我一般是交给别人跟进。", "真要说的话，我把活分出去。", "真要说的话，我让别人负责这块。", "真要说的话，我找人帮我搞定。", "真要说的话，我交给靠谱的人。", "遇到这种事，我找外援。", "我一般是请人代劳。", "遇到这种事，我交给更懂的人做。", "真要说的话，我找个人一起弄。", "多数时候，我把事情派出去。", "遇到这种事，我请人代劳。", "多数时候，我找人合作完成。", "真要说的话，我让有经验的人接手。", "遇到这种事，我交给团队处理。", "遇到这种事，我找人替我顶一下。", "我一般是让专业的人来。", "多数时候，我找人帮我搞定。", "多数时候，我让更合适的人上。", "我一般是分工给别人。"], "tol": ["我一般是借助工具完成。", "我一般是用工具替代手工。", "多数时候，我借助工具完成。", "我一般是让工具替我干。", "遇到这种事，我找个在线工具。", "多数时候，我用软件提高效率。", "我一般是用 AI 分析一下。", "遇到这种事，我拿软件算一下。", "多数时候，我用模板工具生成。", "遇到这种事，我用 AI 分析一下。", "遇到这种事，我用 AI 出个初稿。", "遇到这种事，我用现成的工具搞定。", "遇到这种事，我用 AI 查和整理。", "我一般是用工具批量做。", "多数时候，我写个脚本自动跑。", "真要说的话，我写个脚本自动跑。", "真要说的话，我找个插件辅助。", "遇到这种事，我让工具替我干。", "多数时候，我找个插件辅助。", "真要说的话，我用程序跑一遍。", "我一般是让 AI 列个步骤。", "多数时候，我找个软件自动处理。", "遇到这种事，我让 AI 打下手。", "我一般是让 AI 打下手。", "多数时候，我用自动化省事。", "我一般是用自动化省事。", "我一般是拿软件算一下。", "多数时候，我用程序跑一遍。", "真要说的话，我找个在线工具。", "真要说的话，我用 AI 查和整理。", "真要说的话，我用 AI 帮我弄。", "真要说的话，我用 AI 出个初稿。", "我一般是用模板工具生成。", "遇到这种事，我让 AI 列个步骤。", "真要说的话，我用软件提高效率。", "真要说的话，我用现成的工具搞定。", "多数时候，我用工具替代手工。", "真要说的话，我找个软件自动处理。", "多数时候，我用工具批量做。", "遇到这种事，我用 AI 帮我弄。"], "shr": ["我一般是讲给朋友听。", "多数时候，我发朋友圈。", "遇到这种事，我跟朋友讨论。", "真要说的话，我发到社交平台。", "真要说的话，我把链接发出去。", "我一般是转给需要的人。", "我一般是告诉朋友哪里好。", "我一般是安利给身边人。", "多数时候，我推荐给别人。", "多数时候，我发群里给大家看。", "遇到这种事，我扩散出去。", "我一般是分享自己的感受。", "真要说的话，我拉着人一起试。", "遇到这种事，我推荐给同好。", "我一般是跟人聊聊这个。", "遇到这种事，我叫朋友一起来。", "多数时候，我把链接发出去。", "我一般是让更多人看到。", "真要说的话，我发个动态。", "我一般是推荐给别人。", "真要说的话，我叫朋友一起来。", "我一般是推荐给同好。", "遇到这种事，我发个动态。", "遇到这种事，我拉着朋友一起看。", "多数时候，我跟人聊聊这个。", "真要说的话，我拉着朋友一起看。", "真要说的话，我发朋友圈。", "遇到这种事，我分享给朋友。", "多数时候，我讲给朋友听。", "多数时候，我告诉朋友哪里好。", "多数时候，我让更多人看到。", "我一般是扩散出去。", "遇到这种事，我安利给身边人。", "多数时候，我发到社交平台。", "真要说的话，我发群里给大家看。", "遇到这种事，我转给需要的人。", "真要说的话，我跟朋友讨论。", "多数时候，我拉着人一起试。", "遇到这种事，我分享自己的感受。", "真要说的话，我分享给朋友。"], "wdr": ["遇到这种事，我找借口推掉。", "遇到这种事，我敷衍过去。", "我一般是拖着不处理。", "真要说的话，我找借口推掉。", "多数时候，我懒得管。", "多数时候，我不参加。", "遇到这种事，我躲远点。", "遇到这种事，我能不做就不做。", "真要说的话，我直接说不去。", "我一般是找理由溜了。", "遇到这种事，我不想掺和。", "多数时候，我拖着等它过去。", "多数时候，我混过去就行。", "遇到这种事，我拖着不处理。", "真要说的话，我能躲就躲。", "遇到这种事，我不想干能拖就拖。", "我一般是躲远点。", "多数时候，我装作不知道。", "我一般是不参加。", "我一般是懒得参与。", "真要说的话，我不想干能拖就拖。", "遇到这种事，我不关我事。", "多数时候，我直接摆烂。", "多数时候，我直接说不去。", "我一般是不想掺和。", "多数时候，我装没看见。", "我一般是懒得管。", "我一般是不关我事。", "真要说的话，我能不做就不做。", "遇到这种事，我找理由溜了。", "真要说的话，我直接摆烂。", "多数时候，我能躲就躲。", "我一般是装没看见。", "我一般是混过去就行。", "真要说的话，我拖着等它过去。", "真要说的话，我装作不知道。", "真要说的话，我敷衍过去。", "真要说的话，我推给别人。", "遇到这种事，我推给别人。", "多数时候，我懒得参与。"], "emo": ["我一般是深呼吸压下去。", "我一般是睡一觉就好了。", "遇到这种事，我自己慢慢想通。", "真要说的话，我先哭一场再说。", "真要说的话，我等对方先哄我。", "我一般是自己慢慢想通。", "遇到这种事，我听歌缓解一下。", "我一般是等气消了再谈。", "我一般是先冷静一下。", "多数时候，我睡一觉就好了。", "真要说的话，我不跟人说，自己扛。", "我一般是找人聊聊。", "我一般是找对象求安慰。", "多数时候，我等对方先开口。", "遇到这种事，我转移注意力。", "我一般是找人吐槽。", "遇到这种事，我找朋友倾诉。", "我一般是自己开导自己。", "我一般是自己憋着。", "真要说的话，我转移注意力。", "多数时候，我等气消了再谈。", "真要说的话，我出去走走散散心。", "遇到这种事，我自己憋着。", "多数时候，我等对方先哄我。", "真要说的话，我找朋友倾诉。", "真要说的话，我写下来自己捋。", "多数时候，我找人聊聊。", "多数时候，我出去走走散散心。", "多数时候，我自己开导自己。", "遇到这种事，我自己消化。", "真要说的话，我等对方先开口。", "遇到这种事，我写下来自己捋。", "多数时候，我先哭一场再说。", "真要说的话，我听歌缓解一下。", "遇到这种事，我深呼吸压下去。", "遇到这种事，我找人吐槽。", "真要说的话，我自己消化。", "多数时候，我不跟人说，自己扛。", "遇到这种事，我先冷静一下。", "多数时候，我找对象求安慰。"], "noh": ["我一般是身边没这样的人。", "多数时候，我没赶上过。", "我一般是没这个机会。", "我一般是这种场合轮不到我。", "我一般是我们那不兴这个。", "真要说的话，我这种场景我没有。", "真要说的话，我没人找我倾诉。", "我一般是这种事跟我没关系。", "遇到这种事，我没人找我倾诉。", "遇到这种事，我没人来找我帮忙。", "遇到这种事，我没被安排过。", "多数时候，我没人问我。", "我一般是没被安排过。", "真要说的话，我没有这种经历。", "我一般是没有人找我。", "多数时候，我没有这种经历。", "我一般是朋友不多。", "真要说的话，我没遇到过这种事。", "遇到这种事，我这事没发生在我身上。", "真要说的话，我这事没发生在我身上。", "遇到这种事，我一般碰不上。", "真要说的话，我没人问我。", "多数时候，我没人拉我。", "遇到这种事，我这种场景我没有。", "遇到这种事，我这种事跟我没关系。", "多数时候，我这种场合轮不到我。", "真要说的话，我没人来找我帮忙。", "多数时候，我没参与过。", "多数时候，我我们那不兴这个。", "多数时候，我没这个机会。", "真要说的话，我没赶上过。", "多数时候，我没遇到过这种事。", "遇到这种事，我没遇到过。", "遇到这种事，我身边没这样的人。", "我一般是没遇到过。", "真要说的话，我没参与过。", "真要说的话，我一般碰不上。", "遇到这种事，我朋友不多。", "我一般是没人拉我。", "多数时候，我没有人找我。"], "can": ["遇到这种事，我不会弄。", "遇到这种事，我太难了，不会。", "真要说的话，我没弄过。", "遇到这种事，我弄不来。", "多数时候，我搞不定。", "真要说的话，我不太会。", "我一般是搞不定。", "我一般是完全不懂。", "遇到这种事，我上手不了。", "我一般是没接触过。", "多数时候，我搞不明白。", "真要说的话，我不会操作。", "多数时候，我不太会。", "真要说的话，我不会弄。", "我一般是不懂这个。", "多数时候，我不懂这个。", "多数时候，我不会操作。", "我一般是没学过。", "真要说的话，我学不会。", "遇到这种事，我手残。", "我一般是上手不了。", "遇到这种事，我也不会。", "遇到这种事，我看不懂。", "遇到这种事，我没弄过。", "遇到这种事，我没那本事。", "真要说的话，我没那本事。", "真要说的话，我搞不明白。", "多数时候，我学不会。", "我一般是弄不明白。", "遇到这种事，我没接触过。", "我一般是太难了，不会。", "多数时候，我没学过。", "多数时候，我完全不懂。", "我一般是弄不来。", "真要说的话，我也不会。", "我一般是看不懂。", "真要说的话，我这个真不行。", "真要说的话，我手残。", "多数时候，我这个真不行。", "多数时候，我弄不明白。"], "neu": ["真要说的话，我觉得还行但没多想。", "我一般是不太感冒。", "多数时候，我看完就完了。", "真要说的话，我看完就过去了。", "多数时候，我觉得还行但没多想。", "多数时候，我看一眼就够了。", "多数时候，我没觉得多好。", "遇到这种事，我就那样吧。", "我一般是没什么触动。", "真要说的话，我不会多想。", "真要说的话，我没觉得多好。", "我一般是看过就算了。", "遇到这种事，我就随便看看。", "我一般是没留下印象。", "真要说的话，我没什么特别的。", "真要说的话，我没什么感觉。", "真要说的话，我就随便看看。", "我一般是看完就忘。", "我一般是不太在意。", "遇到这种事，我没被触动。", "真要说的话，我感觉一般。", "多数时候，我不太在意。", "真要说的话，我不关心。", "多数时候，我没什么特别的。", "遇到这种事，我没留下印象。", "多数时候，我不会多想。", "遇到这种事，我不关心。", "多数时候，我看过就算了。", "多数时候，我看完就过去了。", "遇到这种事，我不太感冒。", "遇到这种事，我没什么感觉。", "遇到这种事，我没什么触动。", "多数时候，我看完就忘。", "我一般是无所谓。", "遇到这种事，我感觉一般。", "我一般是看完就完了。", "遇到这种事，我无所谓。", "我一般是就那样吧。", "我一般是看一眼就够了。", "真要说的话，我没被触动。"]};
+
+  /* ===== 1.3.0 行为层：11 类做法 + 否定归一化 + 规则/本机向量 ===== */
+  var BEHAVIOR_RULES = {
+    noh:['没人','没遇到','轮不到','没有过','没经历','没参与','没赶上','没机会','身边没','不兴','没这种','没摊上','没碰过'],
+    can:['不会','不懂','不明白','弄不来','学不会','没学过','没接触','搞不定','手残','玩不转','整不明白','搞不转','没概念','弄不了','不会整','搞不来'],
+    neu:['没感觉','不在意','就那样','无所谓','没触动','一般般','没印象','随便看看','不感兴趣','没多想','没啥感觉','没波澜','不咋','提不起劲','也就那么回事'],
+    wdr:['不参加','不去','摆烂','不想努力','没干劲','随便应付','不想干','逃避','拖着','拖到','躲','装没看见','不关我事','懒得','敷衍','推掉','拒绝','掺和','装死','糊弄','能推就推','不想管'],
+    ind:['研究','分析','拆','逻辑','框架','原理','利弊','推演','想明白','弄清','结构','关键','算清','摸清','盘一遍','捋顺','定义清楚','找规律','因果'],
+    bor:['攻略','教程','看别人','别人怎么','学别人','模板','参考','请教','经验','案例','说明书','抄','同行','老手','搜','查查','现成','作业','经验贴'],
+    hnd:['上手','做一遍','动手','试试','试到','练','实践','鼓捣','拾掇','摆弄','折腾','装一遍','拆开','干起来','摸索','练几次'],
+    dlg:['交给','找人','帮忙','分工','派','团队','别人做','接手','搭把手','外援','代劳','甩给','接盘','分包','搭子','队友','安排别人'],
+    tol:['AI','ai','软件','工具','脚本','自动','插件','程序','app','机器人','生成一版','自动化'],
+    shr:['分享','发群','推荐','安利','朋友圈','转给','告诉','扩散','拉人','发到','动态','转给'],
+    emo:['消化','哄','冷静','憋','倾诉','哭','散心','睡一觉','想通','安慰','情绪','缓','闷着','喝点','劝自己','等对方']
+  };
+  var STATE_KEYS = ['noh','can','neu','wdr'];
+  function normalizeNegText(text){
+    var t = String(text || '').trim();
+    var m = t.match(/不是(.{1,15}?)[，,]\s*(?:而是)?是(.+)$/);
+    if (m) return m[2];
+    m = t.match(/没有(.{1,15}?)[，,]\s*(?:一直)?(?:我)?(.+)$/);
+    if (m) return m[2];
+    m = t.match(/我没(?:说)?(.{1,12}?)[，,]\s*我(?:在|是)(.+)$/);
+    if (m) return m[2];
+    m = t.match(/没人(.{1,10}?)[，,]\s*我(.+)$/);
+    if (m && m[2].indexOf('不是') !== 0) return '我' + m[2];
+    return t;
+  }
+  function ruleBehavior(text){
+    var t = String(text || '');
+    if (/没有.{0,8}(朋友|人).{0,8}(找|来|倾诉|帮忙)/.test(t) || /没人(找|来|问|喊|拉)/.test(t)){
+      return { key:'noh', score:3, top2:[], source:'rule' };
+    }
+    var scores = {};
+    Object.keys(BEHAVIOR_RULES).forEach(function(k){
+      var n = 0;
+      BEHAVIOR_RULES[k].forEach(function(w){ if (t.indexOf(w) !== -1) n++; });
+      if (n) scores[k] = n;
+    });
+    var keys = Object.keys(scores);
+    if (!keys.length) return null;
+    keys.sort(function(a,b){
+      if (scores[b] !== scores[a]) return scores[b] - scores[a];
+      var ia = STATE_KEYS.indexOf(a), ib = STATE_KEYS.indexOf(b);
+      if (ia !== -1 && ib === -1) return -1;
+      if (ib !== -1 && ia === -1) return 1;
+      return 0;
+    });
+    var top = keys[0];
+    var top2 = keys.slice(1, 3).map(function(k){ return { key:k, score:scores[k] }; });
+    return { key:top, score:scores[top], top2:top2, source:'rule' };
+  }
+  function behaviorToSummary(key){
+    var m = { noh:'这句话表示这件事在你身上没有发生，先跳过，不计入天赋分。',
+      can:'你表示这类事目前不会；先记为能力边界，不当作天赋低。',
+      neu:'这句话没有明显的投入或排斥，先按中性跳过。',
+      wdr:'你选择不投入这件事；只记录偏好，不扣能力分。' };
+    if (m[key]) return m[key];
+    var b = BEHAVIOR_LABELS[key];
+    return b ? ('读到的做法是【' + b.name + '】：' + b.desc + '。') : '';
+  }
+  function mergeBehaviorDims(dims, key){
+    var map = (BEHAVIOR_LABELS[key] && BEHAVIOR_LABELS[key].dims) || {};
+    Object.keys(map).forEach(function(k){
+      if (DIM_ORDER.indexOf(k) === -1) return;
+      var w = Math.max(0.12, Math.min(0.7, map[k]));
+      var found = null;
+      for (var i=0;i<dims.length;i++){ if (dims[i].key === k){ found = dims[i]; break; } }
+      if (found) found.weight = Math.min(0.95, Math.max(found.weight, w));
+      else dims.push({ key:k, weight:Math.round(w*100)/100, fromBehavior:true });
+    });
+    dims.sort(function(a,b){ return b.weight - a.weight; });
+    if (dims.length > 2) dims.length = 2;
+  }
+  function aiBehaviorScores(vec){
+    if (!AI_SEM.behaviorVecs || !vec) return null;
+    var scores = {};
+    AI_SEM.behaviorVecs.forEach(function(item){
+      var s = cosineSim(vec, item.vec);
+      if (!(item.key in scores) || s > scores[item.key]) scores[item.key] = s;
+    });
+    var keys = Object.keys(scores);
+    if (!keys.length) return null;
+    keys.sort(function(a,b){ return scores[b] - scores[a]; });
+    var top = keys[0], second = keys[1];
+    return { key:top, score:scores[top], margin:scores[top] - (second ? scores[second] : 0),
+      top2:keys.slice(1,3).map(function(k){ return { key:k, score:scores[k] }; }), source:'ai' };
+  }
+  async function aiEnsureBehaviorVecs(){
+    if (AI_SEM.behaviorVecs) return true;
+    if (!aiReady()) return false;
+    var texts = [], keys = [];
+    Object.keys(BEHAVIOR_PROTOS).forEach(function(k){
+      (BEHAVIOR_PROTOS[k] || []).forEach(function(t){ texts.push(t); keys.push(k); });
+    });
+    if (!texts.length) return false;
+    var out = await AI_SEM.extractor(texts, { pooling:'mean', normalize:true });
+    var dim = out.dims[out.dims.length - 1], data = out.data, arr = [];
+    for (var i=0;i<keys.length;i++){
+      arr.push({ key:keys[i], vec:Array.prototype.slice.call(data, i*dim, (i+1)*dim) });
+    }
+    AI_SEM.behaviorVecs = arr;
+    return true;
+  }
+  function classifyBehavior(text, vec){
+    var t = normalizeNegText(normalizeSlang(text).text);
+    var rule = ruleBehavior(t);
+    var ai = (vec && AI_SEM.behaviorVecs) ? aiBehaviorScores(vec) : null;
+    var key = null, source = 'rule', top2 = [];
+    if (rule){ key = rule.key; top2 = rule.top2 || []; }
+    if (ai && (!rule || STATE_KEYS.indexOf(rule.key) === -1)){
+      if (!rule || ai.margin >= 0.02 || ai.score >= 0.78){
+        key = ai.key; source = 'ai'; top2 = ai.top2 || [];
+      }
+    }
+    if (!key) return null;
+    var isState = STATE_KEYS.indexOf(key) !== -1;
+    var conf = 'low';
+    if (isState) conf = 'high';
+    else if (rule && rule.key === key && rule.score >= 2) conf = 'high';
+    else if (ai && ai.margin >= 0.06) conf = 'high';
+    else if ((rule && rule.score >= 1) || (ai && ai.margin >= 0.03)) conf = 'medium';
+    var b = BEHAVIOR_LABELS[key];
+    return { key:key, name:b.name, desc:b.desc, conf:conf, source:source,
+      top2:(top2 || []).slice(0,2).map(function(x){ return { key:x.key, name:(BEHAVIOR_LABELS[x.key]||{}).name || x.key }; }) };
+  }
+
   function analyzeFreeText(text, ctx, aiResult){
     var slang = normalizeSlang(text);
     var base = analyzeTextBase(slang.text);
@@ -1969,18 +2152,34 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     negList.sort(function(a,b){ return b.raw - a.raw; });
     var negDims = negList.slice(0, 2).map(function(x){ return x.key; });
     dims = dims.filter(function(d){ return negDims.indexOf(d.key) === -1; });
+    var beh = null;
+    try { beh = classifyBehavior(slang.text, aiResult && aiResult.vec ? aiResult.vec : null); } catch(e){ beh = null; }
+    if (beh && beh.key){
+      if (BEHAVIOR_LABELS[beh.key].skip){ dims = []; negDims = []; }
+      else mergeBehaviorDims(dims, beh.key);
+    }
     var conf = !dims.length ? 'low' : (dims[0].weight >= 0.74 ? 'high' : (dims[0].weight >= 0.58 ? 'medium' : 'low'));
+    if (beh && beh.key && BEHAVIOR_LABELS[beh.key].skip) conf = 'high';
     var a = {
       text: text,
       dims: dims,
       negDims: negDims,
       confidence: conf,
       sentiment: base.sentiment,
+      behavior: beh,
+      skip: (beh && beh.key && BEHAVIOR_LABELS[beh.key].skip) ? beh.key : null,
       _sentiment: base.sentiment,
       _anchor: anchor,
       _base: base
     };
     a = decorateAnalysis(a, ctx);
+    if (a.skip){
+      a.dims = [];
+      a.negDims = [];
+      a.countInScore = false;
+      a.confidence = 'high';
+      a.summary = behaviorToSummary(a.skip);
+    }
     if (slang.hits.length){
       a.slang = slang.hits.map(function(h){ return { raw:h.raw, to:h.to, negated:!!h.negated }; });
     }
@@ -2006,12 +2205,13 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 
   /* ===== 评分核心 ===== */
   function computeDimData(answers, extraPref){
-    var prefWins = {}, behObs = {}, nrgObs = {}, customExtraTotal = {};
+    var prefWins = {}, behObs = {}, nrgObs = {}, customExtraTotal = {}, skipPair = {};
     DIM_ORDER.forEach(function(k){
       prefWins[k] = 0;
       behObs[k] = { sum:0, w:0 };
       nrgObs[k] = { sum:0, w:0 };
       customExtraTotal[k] = 0;
+      skipPair[k] = 0;
     });
 
     PAIR_QUESTIONS.forEach(function(q, i){
@@ -2021,6 +2221,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       } else if (a === 'B'){
         prefWins[q.b.dim] += 1;
       } else if (isCustomAnswer(a)){
+        if (a.skip){ skipPair[q.a.dim]++; skipPair[q.b.dim]++; return; }
         var dims = Array.isArray(a.dims) ? a.dims : [];
         var scored = a.countInScore !== false && dims.length > 0;
         if (!scored){
@@ -2058,6 +2259,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         obs.sum += a;
         obs.w += 1;
       } else if (isCustomAnswer(a)){
+        if (a.skip) return;
         var est = Number(a.estimate);
         if (!isFinite(est) || est < 1 || est > 5) est = 3;
         var cw = a.countInScore === false ? 0.55 : (a.confidence === 'high' ? 0.9 : (a.confidence === 'medium' ? 0.82 : 0.68));
@@ -2084,7 +2286,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 
     var data = {};
     DIM_ORDER.forEach(function(k){
-      var baseTotal = 4 + customExtraTotal[k]; // 每个维度在 Part 1 固定出现 4 次，自定义第三维另加权
+      var baseTotal = Math.max(1, 4 - skipPair[k] + customExtraTotal[k]); // 跳过的题从分母里去掉，不压低其他维度
       var extraWins = (extraPref && extraPref.wins[k]) || 0;
       var extraTotal = (extraPref && extraPref.total[k]) || 0;
       var total = baseTotal + extraTotal;
@@ -2372,7 +2574,36 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         '<em>' + (kind === 'pair' ? '写下你真实会怎么做，系统会读懂并计入评分' : '写一句更贴近你的真实情况，系统会换算成 1–5 分') + '</em>' +
       '</span>' +
       '<span class="custom-trigger-arrow" aria-hidden="true">→</span>' +
-    '</button>';
+    '</button>' +
+    '<div class="quick-exits" role="group" aria-label="这题不适用时可以直接跳过">' +
+      '<span class="qe-label">这题不适用？</span>' +
+      '<button type="button" class="qe-chip" data-action="quick-skip" data-skip="neu">都不像我</button>' +
+      '<button type="button" class="qe-chip" data-action="quick-skip" data-skip="noh">没发生过</button>' +
+      '<button type="button" class="qe-chip" data-action="quick-skip" data-skip="can">我也不会</button>' +
+    '</div>';
+  }
+  function quickSkip(kind){
+    if (state.view !== 'quiz' || state.locked || customUI.open || state.calib.active) return;
+    var q = getQuestion(state.qIndex);
+    var meta = BEHAVIOR_LABELS[kind] || BEHAVIOR_LABELS.neu;
+    var textMap = { neu:'都不像我 / 没什么感觉', noh:'没发生过 / 不适用', can:'这块我也不会' };
+    var obj = {
+      custom:true, mode:'main', text:textMap[kind] || meta.name,
+      prompt:q.type === 'pair' ? q.scene : q.text,
+      dims:[], negDims:[], confidence:'high', summary:behaviorToSummary(kind),
+      polarity:'neutral', ai:false, slang:[],
+      behavior:{ key:kind, name:meta.name, desc:meta.desc, conf:'high', source:'quick', top2:[] },
+      skip:kind, countInScore:false, questionIndex:state.qIndex
+    };
+    if (q.type === 'scale'){ obj.target = q.dim; obj.channel = q.kind; obj.estimate = 3; }
+    state.locked = true;
+    state.answers[state.qIndex] = obj;
+    saveDraft();
+    var fill = refs.quiz.querySelector('.progress-fill');
+    if (fill) fill.style.width = Math.round((state.qIndex + 1) / TOTAL_QUESTIONS * 100) + '%';
+    showToast('已记为「' + meta.name + '」，不计入天赋分');
+    clearTimeout(advanceTimer);
+    advanceTimer = setTimeout(advanceFromMainAnswer, 260);
   }
   function getCustomContext(mode){
     if (mode === 'calib'){
@@ -2429,6 +2660,12 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     });
     return '<p class="cp-slang"><b>识别到网络用语：</b>' + items.join('；') + (a.slang.length > 3 ? ' 等' : '') + '</p>';
   }
+  function behaviorHtml(a){
+    if (!a || !a.behavior || !a.behavior.key) return '';
+    var b = a.behavior;
+    return '<p class="cp-behavior"><b>读到的做法：</b>' + escHtml(b.name) +
+      (b.desc ? '<span>' + escHtml(b.desc) + '</span>' : '') + '</p>';
+  }
   function customPanelHtml(ctx){
     var a = customUI.analysis;
     var openHtml = '<div class="quiz-custom" id="customPanel">';
@@ -2466,7 +2703,9 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     var noDims = ctx.mode === 'pair' && (!a.dims || !a.dims.length);
     var toneOnly = ctx.mode === 'scale' && (!a.dims || !a.dims.length);
     var badgeText = a.aiUsed ? 'AI 语义 + 本地引擎' : '本地语义引擎';
-    var badge = noDims
+    var badge = a.skip
+      ? '<span class="cp-badge is-warn">这题先跳过</span>'
+      : noDims
       ? '<span class="cp-badge is-warn">没读出明确信号</span>'
       : (toneOnly ? '<span class="cp-badge is-warn">' + badgeText + ' · 按语气估算</span>' : '<span class="cp-badge">' + badgeText + '</span>');
     var summaryHtml = '<p class="cp-summary">' + escHtml(a.summary || '') + '</p>';
@@ -2488,6 +2727,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       '<blockquote class="cp-quote">“' + escHtml(a.text) + '”</blockquote>' +
       slangHtml(a) +
       analysisChipsHtml(a, ctx) +
+      behaviorHtml(a) +
       summaryHtml +
       '<p class="cp-effect"><b>怎么计入：</b>' + countLineForAnalysis(a, ctx) + '</p>' +
       '<div class="cp-actions">' + actions + '</div>' +
@@ -2635,7 +2875,9 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       polarity: a.polarity || 'neutral',
       ai: !!a.aiUsed,
       slang: (a.slang || []).map(function(h){ return { raw:h.raw, to:h.to }; }),
-      countInScore: ctx.mode === 'scale' ? true : (dims.length > 0 && !neutral),
+      behavior: a.behavior ? { key:a.behavior.key, name:a.behavior.name, desc:a.behavior.desc, conf:a.behavior.conf, source:a.behavior.source, top2:a.behavior.top2 || [] } : null,
+      skip: a.skip || null,
+      countInScore: !a.skip && (ctx.mode === 'scale' ? true : (dims.length > 0 && !neutral)),
       questionIndex: ctx.isCalib ? state.calib.index : state.qIndex
     };
     if (ctx.mode === 'pair') obj.endpointDims = [ctx.q.a.dim, ctx.q.b.dim];
@@ -2665,6 +2907,8 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         slang: deepCopy(ans.slang || []),
         polarity: ans.polarity || 'neutral',
         countInScore: ans.countInScore !== false,
+        behavior: deepCopy(ans.behavior || null),
+        skip: ans.skip || null,
         estimate: ans.estimate,
         supplements: deepCopy(ans.supplements || [])
       }
@@ -3271,6 +3515,61 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     '</div>';
   }
 
+  function behaviorProfile(r){
+    var counts = {}, skips = {}, customCount = 0;
+    (r.answers || []).forEach(function(a){
+      if (!isCustomAnswer(a)) return;
+      customCount++;
+      if (a.behavior && a.behavior.key) counts[a.behavior.key] = (counts[a.behavior.key] || 0) + 1;
+      if (a.skip) skips[a.skip] = (skips[a.skip] || 0) + 1;
+    });
+    var active = Object.keys(counts).filter(function(k){ return !(BEHAVIOR_LABELS[k] && BEHAVIOR_LABELS[k].skip); });
+    active.sort(function(a,b){ return counts[b] - counts[a]; });
+    var skipTotal = 0;
+    Object.keys(skips).forEach(function(k){ skipTotal += skips[k]; });
+    return { counts:counts, skips:skips, active:active, customCount:customCount, skipTotal:skipTotal, effective:TOTAL_QUESTIONS - skipTotal };
+  }
+  function profileHtml(r){
+    var p = behaviorProfile(r);
+    if (!p.customCount && !p.skipTotal){
+      var f1 = DIMS[r.order[0]], f2 = DIMS[r.order[1]];
+      return '<section class="profile-panel">' +
+        '<div class="pf-head"><span class="pf-kicker">行为模式画像 · 1.3.0 新增</span>' +
+        '<span class="pf-count">有效题数 ' + TOTAL_QUESTIONS + ' / ' + TOTAL_QUESTIONS + '</span></div>' +
+        '<h2>你是怎么把事做成的</h2>' +
+        '<p class="pf-line">从 24 道选项看，你更常先【' + f1.name + '】：' + f1.tagline + '；辅助是【' + f2.name + '】。</p>' +
+        '<div class="pf-tags"><span class="pf-tag"><b>' + f1.name + '</b></span><span class="pf-tag"><b>' + f2.name + '</b></span></div>' +
+        '<p class="pf-note">这次没写自定义答案，做法标签只来自选项；在任意题里写一句自己的做法，会准很多。</p>' +
+      '</section>';
+    }
+    var tags = p.active.slice(0,3).map(function(k){
+      return '<span class="pf-tag"><b>' + BEHAVIOR_LABELS[k].name + '</b><em>' + p.counts[k] + '</em></span>';
+    }).join('');
+    var skipTags = Object.keys(p.skips).map(function(k){
+      return '<span class="pf-tag is-skip">' + BEHAVIOR_LABELS[k].name + ' ' + p.skips[k] + '</span>';
+    }).join('');
+    var line = '';
+    if (p.active.length){
+      var top = p.active[0];
+      line = '你遇到事情更常先【' + BEHAVIOR_LABELS[top].name + '】：' + BEHAVIOR_LABELS[top].desc + '。';
+    } else {
+      line = '这次你更多是在退出或跳过，没有明显的主动做法。';
+    }
+    if (p.skipTotal){
+      line += '有 ' + p.skipTotal + ' 题按「跳过」处理，没有计入天赋分。';
+    }
+    if (!p.active.length && !p.skipTotal){
+      line += '这次没有写自定义答案，做法标签样本不足。';
+    }
+    return '<section class="profile-panel">' +
+      '<div class="pf-head"><span class="pf-kicker">行为模式画像 · 1.3.0 新增</span>' +
+      '<span class="pf-count">有效题数 ' + p.effective + ' / ' + TOTAL_QUESTIONS + '</span></div>' +
+      '<h2>你是怎么把事做成的</h2>' +
+      '<p class="pf-line">' + line + '</p>' +
+      (tags || skipTags ? '<div class="pf-tags">' + tags + skipTags + '</div>' : '') +
+      '<p class="pf-note">做法标签只描述你这次的选择，不当作能力高低；六维分数仍然只作参考。</p>' +
+    '</section>';
+  }
   function renderResult(){
     if (!state.result) return;
     var r = state.result;
@@ -3365,6 +3664,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         '</div>' +
       '</div>' +
       '<div class="clarity-line ' + clarity.level + '"><span class="clarity-dot" aria-hidden="true"></span><p><b>' + clarity.label + '</b>　' + clarity.desc + '</p></div>' +
+      profileHtml(r) +
 
       '<div class="section-head">' +
         '<div class="sh-left"><span class="sec-no">01</span><h2>你的天赋倾向图</h2></div>' +
@@ -3417,7 +3717,9 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       '</div>' +
 
       '<div class="result-actions">' +
-        '<button type="button" class="btn btn-primary" data-action="copy">复制我的结果 <span class="arrow" aria-hidden="true">↗</span></button>' +
+        '<button type="button" class="btn btn-primary" data-action="poster">生成结果海报 <span class="arrow" aria-hidden="true">↗</span></button>' +
+        '<button type="button" class="btn btn-ghost" data-action="compare">双人对比</button>' +
+        '<button type="button" class="btn btn-ghost" data-action="copy">复制我的结果</button>' +
         (isCloudPage() ? '<button type="button" class="btn btn-ghost" data-action="share">分享给朋友 <span class="arrow" aria-hidden="true">↗</span></button>' : '') +
         '<button type="button" class="btn btn-ghost" data-action="restart">重新测一次</button>' +
       '</div>' +
@@ -3469,7 +3771,9 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     lines.push(combo.kicker);
     if (r.calibrated) lines.push('（已通过 6 道加试校准，共 30 道题）');
     var customCount = collectCustomItems(r).length;
-    if (customCount) lines.push('（含 ' + customCount + ' 条自定义补充，已按本地语义引擎解析计入）');
+    if (customCount) lines.push('（含 ' + customCount + ' 条自定义补充，已按做法解析计入）');
+    var bp = behaviorProfile(r);
+    if (bp.active.length) lines.push('做法标签：' + bp.active.slice(0,3).map(function(k){ return BEHAVIOR_LABELS[k].name; }).join('、'));
     lines.push('');
     lines.push('天赋倾向排序（倾向指数，满分 100）：');
     r.order.forEach(function(k, i){
@@ -3530,7 +3834,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     if (!r) return '';
     var k1 = r.order[0], k2 = r.order[1];
     var combo = COMBOS[comboKey(k1, k2)];
-    var head = '我在「天赋探测器」测出的天赋组合是【' + combo.name + '】（' + DIMS[k1].name + ' × ' + DIMS[k2].name + '）。24 道题，约 5 分钟，选项不合适还能自己写，你也来测测：';
+    var head = '我在「天赋探测器」测出的天赋组合是【' + combo.name + '】（' + DIMS[k1].name + ' × ' + DIMS[k2].name + '）。24 道题 + 11 类做法解析，约 5 分钟，选项不合适还能自己写，你也来测测：';
     return head + (isCloudPage() ? location.href.split('#')[0] : '');
   }
   function shareResult(){
@@ -3545,6 +3849,277 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       return;
     }
     copyTextWithFallback(text, '分享文案已复制，发给朋友就能一起测', '复制失败，请手动复制');
+  }
+
+
+  /* ===== 1.3.0 结果海报 / 二维码 / 双人对比 ===== */
+  var TF_FALLBACK_URL = 'https://4msqdzd9hvg79.doubao.link/app/app_17mec2tmf03';
+  function getShareUrl(){
+    return isCloudPage() ? location.href.split('#')[0] : TF_FALLBACK_URL;
+  }
+  function loadQrLib(){
+    if (window.qrcode) return Promise.resolve(true);
+    if (window.__tfQrTask) return window.__tfQrTask;
+    window.__tfQrTask = new Promise(function(resolve, reject){
+      var sc = document.createElement('script');
+      sc.src = 'https://fastly.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+      sc.onload = function(){ resolve(true); };
+      sc.onerror = function(){ reject(new Error('qr lib failed')); };
+      document.head.appendChild(sc);
+      setTimeout(function(){ if (!window.qrcode) reject(new Error('qr lib timeout')); }, 6000);
+    });
+    return window.__tfQrTask;
+  }
+  function tfSetFont(ctx, size, weight, serif){
+    ctx.font = (weight || 600) + ' ' + size + 'px ' + (serif
+      ? '"Noto Serif SC","Songti SC","SimSun",serif'
+      : '"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif');
+  }
+  function tfRoundRect(ctx, x, y, w, h, r){
+    if (w < 0) w = 0;
+    r = Math.min(r, w/2, h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+  function tfFitFont(ctx, text, maxW, start, min, weight, serif){
+    var size = start;
+    while (size > min){
+      tfSetFont(ctx, size, weight, serif);
+      if (ctx.measureText(text).width <= maxW) break;
+      size -= 2;
+    }
+    return size;
+  }
+  function tfWrap(ctx, text, x, y, maxW, lineH, maxLines){
+    var line = '', lines = [];
+    for (var i=0;i<text.length;i++){
+      var ch = text[i];
+      if (ctx.measureText(line + ch).width > maxW && line){
+        lines.push(line); line = ch;
+        if (lines.length >= maxLines) break;
+      } else line += ch;
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    lines.forEach(function(l, i){ ctx.fillText(l, x, y + i * lineH); });
+    return y + lines.length * lineH;
+  }
+  function tfPill(ctx, text, x, y, fs, fill, fg){
+    tfSetFont(ctx, fs, 700);
+    var w = ctx.measureText(text).width + 34, h = fs + 22;
+    tfRoundRect(ctx, x, y, w, h, h/2);
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.fillStyle = fg; ctx.fillText(text, x + 17, y + fs + 5);
+    return w;
+  }
+  function drawQr(ctx, text, x, y, size){
+    var qr = qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    var n = qr.getModuleCount(), cell = size / n;
+    ctx.fillStyle = '#fff'; tfRoundRect(ctx, x-10, y-10, size+20, size+20, 12); ctx.fill();
+    ctx.fillStyle = '#171A20';
+    for (var r=0;r<n;r++){
+      for (var c=0;c<n;c++){
+        if (qr.isDark(r,c)) ctx.fillRect(x + c*cell, y + r*cell, Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+  }
+  function tfModal(html){
+    var old = document.getElementById('tfModal');
+    if (old) old.remove();
+    var wrap = document.createElement('div');
+    wrap.id = 'tfModal';
+    wrap.className = 'tf-modal';
+    wrap.innerHTML = '<div class="tf-modal-card" role="dialog" aria-modal="true">' +
+      '<div class="tf-modal-head"><span class="tf-modal-title">天赋探测器</span>' +
+      '<button type="button" class="tf-modal-close" data-action="modal-close" aria-label="关闭">×</button></div>' +
+      '<div class="tf-modal-body">' + html + '</div></div>';
+    document.body.appendChild(wrap);
+    document.body.classList.add('tf-modal-open');
+  }
+  function closeTfModal(){
+    var m = document.getElementById('tfModal');
+    if (m) m.remove();
+    document.body.classList.remove('tf-modal-open');
+  }
+  function showCanvasModal(canvas, title, filename){
+    var url = canvas.toDataURL('image/png');
+    tfModal('<h3 class="tf-modal-h">' + title + '</h3>' +
+      '<img class="tf-modal-img" src="' + url + '" alt="' + title + '">' +
+      '<div class="tf-modal-actions">' +
+        '<a class="btn btn-primary" download="' + filename + '" href="' + url + '">保存图片</a>' +
+        '<span class="tf-modal-hint">手机上长按图片也可以保存</span>' +
+      '</div>');
+  }
+  async function buildPosterCanvas(){
+    var r = state.result;
+    var k1 = r.order[0], k2 = r.order[1];
+    var combo = COMBOS[comboKey(k1, k2)];
+    var c = document.createElement('canvas');
+    c.width = 1080; c.height = 1440;
+    var x = c.getContext('2d');
+    x.fillStyle = '#F3EEE2'; x.fillRect(0, 0, 1080, 1440);
+    x.fillStyle = 'rgba(217,242,107,.55)'; x.beginPath(); x.arc(1010, 120, 190, 0, Math.PI*2); x.fill();
+    x.fillStyle = '#171A20'; tfSetFont(x, 26, 700); x.fillText('天赋探测器 · 1.3.0', 72, 96);
+    x.textAlign = 'right'; x.fillStyle = '#6B6F76'; tfSetFont(x, 22, 500); x.fillText('免费 · 不用下载 · 不用注册', 1008, 94); x.textAlign = 'left';
+    tfSetFont(x, 76, 900, true);
+    var fs = tfFitFont(x, combo.name, 920, 76, 44, 900, true);
+    tfSetFont(x, fs, 900, true); x.fillStyle = '#171A20';
+    x.fillText(combo.name, 72, 230);
+    x.fillStyle = '#6B6F76'; tfSetFont(x, 25, 500);
+    tfWrap(x, combo.kicker, 72, 286, 900, 36, 2);
+    var py = 360;
+    var w1 = tfPill(x, DIMS[k1].name + '  ' + r.dimData[k1].index, 72, py, 24, DIMS[k1].color, DIMS[k1].fg || '#171A20');
+    tfPill(x, DIMS[k2].name + '  ' + r.dimData[k2].index, 72 + w1 + 12, py, 24, DIMS[k2].color, DIMS[k2].fg || '#171A20');
+    x.fillStyle = '#171A20'; tfSetFont(x, 28, 700); x.fillText('六维倾向', 72, 470);
+    x.fillStyle = '#6B6F76'; tfSetFont(x, 19, 400); x.fillText('满分 100，只作参考', 210, 470);
+    var by = 510;
+    r.order.forEach(function(k){
+      var dd = r.dimData[k], d = DIMS[k];
+      x.fillStyle = '#171A20'; tfSetFont(x, 23, 600); x.fillText(d.name, 72, by + 20);
+      x.textAlign = 'right'; x.fillStyle = '#171A20'; tfSetFont(x, 24, 700); x.fillText(String(dd.index), 1008, by + 20); x.textAlign = 'left';
+      x.fillStyle = 'rgba(23,26,32,.10)'; tfRoundRect(x, 230, by, 700, 16, 8); x.fill();
+      x.fillStyle = d.color; tfRoundRect(x, 230, by, Math.max(6, 700 * Math.min(100, dd.index) / 100), 16, 8); x.fill();
+      by += 76;
+    });
+    var p = behaviorProfile(r);
+    var tagY = 1018;
+    x.fillStyle = '#171A20'; tfSetFont(x, 26, 700); x.fillText('你的做法标签', 72, tagY);
+    var tx = 72, ty = tagY + 26;
+    if (p.active.length){
+      p.active.slice(0,3).forEach(function(k){
+        var tw = tfPill(x, BEHAVIOR_LABELS[k].name, tx, ty, 21, '#D9F26B', '#171A20');
+        tx += tw + 10;
+      });
+    } else {
+      x.fillStyle = '#6B6F76'; tfSetFont(x, 21, 500); x.fillText('这次没写自定义答案，标签样本不足', 72, ty + 26);
+    }
+    try { await loadQrLib(); drawQr(x, getShareUrl(), 826, 1130, 150); } catch(e){}
+    x.fillStyle = '#171A20'; tfSetFont(x, 24, 700); x.textAlign = 'right';
+    x.fillText('扫码测你自己的', 790, 1180);
+    x.fillStyle = '#6B6F76'; tfSetFont(x, 19, 400); x.fillText('点开就能用，不用下载', 790, 1212); x.textAlign = 'left';
+    x.fillStyle = '#6B6F76'; tfSetFont(x, 18, 400);
+    x.fillText('完全免费，不收费，不用于盈利 · 仅供自我探索参考，非心理诊断', 72, 1382);
+    return c;
+  }
+  async function showPoster(){
+    if (!state.result) return;
+    showToast('正在生成海报…');
+    try {
+      var c = await buildPosterCanvas();
+      showCanvasModal(c, '你的天赋结果海报', '天赋探测器-结果.png');
+    } catch(e){
+      showToast('海报生成失败，请稍后再试');
+    }
+  }
+  function b64url(str){
+    return btoa(unescape(encodeURIComponent(str))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+  }
+  function unb64url(str){
+    var s = String(str || '').replace(/-/g,'+').replace(/_/g,'/');
+    while (s.length % 4) s += '=';
+    return decodeURIComponent(escape(atob(s)));
+  }
+  function encodeCompareCode(r){
+    if (!r) return '';
+    var p = behaviorProfile(r);
+    var payload = { v:1, c:COMBOS[comboKey(r.order[0], r.order[1])].name,
+      k:[r.order[0], r.order[1]], d:{}, b:p.active.slice(0,3) };
+    DIM_ORDER.forEach(function(k){ payload.d[k] = r.dimData[k].index; });
+    return 'TF1-' + b64url(JSON.stringify(payload));
+  }
+  function decodeCompareCode(code){
+    try {
+      var raw = String(code || '').trim();
+      if (raw.indexOf('TF1-') === 0) raw = raw.slice(4);
+      var obj = JSON.parse(unb64url(raw));
+      if (!obj || !obj.c || !Array.isArray(obj.k) || !obj.d) return null;
+      for (var i=0;i<DIM_ORDER.length;i++){ if (typeof obj.d[DIM_ORDER[i]] !== 'number') return null; }
+      return obj;
+    } catch(e){ return null; }
+  }
+  async function buildCompareCanvas(mine, friend){
+    var c = document.createElement('canvas');
+    c.width = 1080; c.height = 1440;
+    var x = c.getContext('2d');
+    x.fillStyle = '#F3EEE2'; x.fillRect(0,0,1080,1440);
+    x.fillStyle = 'rgba(217,242,107,.55)'; x.beginPath(); x.arc(120, 120, 170, 0, Math.PI*2); x.fill();
+    x.fillStyle = '#171A20'; tfSetFont(x, 26, 700); x.fillText('天赋探测器 · 1.3.0', 72, 96);
+    x.textAlign = 'right'; x.fillStyle = '#6B6F76'; tfSetFont(x, 22, 500); x.fillText('双人对比', 1008, 94); x.textAlign = 'left';
+    tfSetFont(x, 62, 900, true); x.fillStyle = '#171A20'; x.fillText('你们俩，差在哪', 72, 190);
+    var colY = 250;
+    function person(label, data, cx){
+      x.fillStyle = '#6B6F76'; tfSetFont(x, 22, 600); x.fillText(label, cx, colY);
+      x.fillStyle = '#171A20'; var f = tfFitFont(x, data.c, 430, 34, 22, 800, true);
+      tfSetFont(x, f, 800, true); x.fillText(data.c, cx, colY + 48);
+    }
+    person('你', { c:COMBOS[comboKey(mine.order[0], mine.order[1])].name }, 72);
+    person('TA', friend, 570);
+    x.strokeStyle = 'rgba(23,26,32,.12)'; x.beginPath(); x.moveTo(540, 250); x.lineTo(540, 360); x.stroke();
+    var rowY = 410;
+    x.fillStyle = '#6B6F76'; tfSetFont(x, 19, 600);
+    x.fillText('维度', 72, rowY); x.fillText('你', 300, rowY); x.fillText('TA', 650, rowY);
+    rowY += 20;
+    DIM_ORDER.forEach(function(k){
+      var a = mine.dimData[k].index, b = friend.d[k];
+      x.fillStyle = '#171A20'; tfSetFont(x, 22, 600); x.fillText(DIMS[k].name, 72, rowY + 30);
+      x.fillStyle = 'rgba(23,26,32,.10)'; tfRoundRect(x, 240, rowY + 14, 300, 14, 7); x.fill();
+      x.fillStyle = DIMS[k].color; tfRoundRect(x, 240, rowY + 14, Math.max(4, 300*a/100), 14, 7); x.fill();
+      x.fillStyle = 'rgba(23,26,32,.10)'; tfRoundRect(x, 600, rowY + 14, 300, 14, 7); x.fill();
+      x.fillStyle = DIMS[k].color; tfRoundRect(x, 600, rowY + 14, Math.max(4, 300*b/100), 14, 7); x.fill();
+      x.fillStyle = '#171A20'; tfSetFont(x, 20, 700);
+      x.fillText(String(a), 548, rowY + 28); x.fillText(String(b), 908, rowY + 28);
+      rowY += 92;
+    });
+    var diff = 0;
+    DIM_ORDER.forEach(function(k){ diff += Math.abs(mine.dimData[k].index - friend.d[k]); });
+    diff = Math.round(diff / 6);
+    var m1 = mine.order[0], f1 = friend.k[0];
+    var line;
+    if (m1 === f1){
+      line = '你们的主天赋都是【' + DIMS[m1].name + '】：容易互相理解，也可能抢同一类活。';
+    } else {
+      line = '你的主天赋是【' + DIMS[m1].name + '】，TA 是【' + DIMS[f1].name + '】：一个偏「' + DIMS[m1].tagline + '」，一个偏「' + DIMS[f1].tagline + '」，更容易互补。';
+    }
+    line += diff < 12 ? ' 整体很像（平均差 ' + diff + ' 分）。' : (diff < 22 ? ' 有明显差异（平均差 ' + diff + ' 分）。' : ' 差异很大（平均差 ' + diff + ' 分）。');
+    x.fillStyle = '#171A20'; tfSetFont(x, 25, 600);
+    tfWrap(x, line, 72, 1120, 920, 40, 3);
+    try { await loadQrLib(); drawQr(x, getShareUrl(), 826, 1220, 140); } catch(e){}
+    x.fillStyle = '#6B6F76'; tfSetFont(x, 19, 400); x.fillText('扫码测你自己的', 72, 1260);
+    x.fillText('完全免费 · 不收费 · 不用于盈利', 72, 1300);
+    x.fillText('仅供自我探索参考，非心理诊断', 72, 1332);
+    return c;
+  }
+  function openCompare(){
+    if (!state.result) return;
+    var code = encodeCompareCode(state.result);
+    tfModal('<h3 class="tf-modal-h">双人对比</h3>' +
+      '<p class="tf-modal-p">把你的对比码发给朋友，或让 TA 测完把码发给你，粘在下面就能生成对比卡。</p>' +
+      '<div class="cmp-code" id="cmpCode">' + code + '</div>' +
+      '<div class="tf-modal-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="compare-copy" data-code="' + code + '">复制我的对比码</button></div>' +
+      '<textarea id="cmpInput" class="cmp-input" rows="3" placeholder="粘贴对方的对比码（TF1- 开头）"></textarea>' +
+      '<p class="cmp-error" id="cmpError"></p>' +
+      '<div class="tf-modal-actions"><button type="button" class="btn btn-primary" data-action="compare-build">生成对比卡 <span class="arrow">→</span></button></div>');
+  }
+  async function buildCompareFromInput(){
+    var ta = document.getElementById('cmpInput');
+    var err = document.getElementById('cmpError');
+    var friend = decodeCompareCode(ta ? ta.value : '');
+    if (!friend){
+      if (err) err.textContent = '这个对比码读不出来，确认复制完整、以 TF1- 开头。';
+      return;
+    }
+    try {
+      var c = buildCompareCanvas(state.result, friend);
+      showCanvasModal(await c, '你们俩的天赋对比', '天赋探测器-双人对比.png');
+    } catch(e){
+      if (err) err.textContent = '对比卡生成失败，请重试。';
+    }
   }
 
   /* ===== 事件 ===== */
@@ -3589,6 +4164,12 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     else if (action === 'custom-edit') editCustomPanel();
     else if (action === 'custom-confirm') confirmCustomPanel(false);
     else if (action === 'custom-confirm-neutral') confirmCustomPanel(true);
+    else if (action === 'quick-skip') quickSkip(actionEl.dataset.skip);
+    else if (action === 'poster') showPoster();
+    else if (action === 'compare') openCompare();
+    else if (action === 'compare-copy') copyTextWithFallback(actionEl.dataset.code || '', '对比码已复制，发给朋友就行', '复制失败，请手动选中复制');
+    else if (action === 'compare-build') buildCompareFromInput();
+    else if (action === 'modal-close') closeTfModal();
   });
 
   document.addEventListener('input', function(e){
@@ -3604,7 +4185,11 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     }
   });
 
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.id === 'tfModal') closeTfModal();
+  });
   document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && document.getElementById('tfModal')){ closeTfModal(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && state.view === 'quiz' && customUI.open && customUI.stage === 'input'){
       e.preventDefault();
       analyzeCustomPanel();
