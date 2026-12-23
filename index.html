@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>天赋探测器 1.0.0｜24 道题 + 自定义补充，本机 AI 读懂你的话</title>
-<meta name="description" content="完全免费、不收费、不用于盈利。24 道题，约 5 分钟。把直觉选择、日常行为、能量信号放在一起，选项不合适还能自己写一句；可开启本机 AI 语义增强（小型中文语言模型，离线运行、不上传文字）。">
+<title>天赋探测器 1.2.0｜打开就能用：24 道题 + 自定义补充，本机 AI 读懂你的话</title>
+<meta name="description" content="完全免费、不收费、不用于盈利。打开网页就能测，不用下载、不用注册。24 道题，约 5 分钟。把直觉选择、日常行为、能量信号放在一起，选项不合适还能自己写一句；可开启本机 AI 语义增强（小型中文语言模型，离线运行、不上传文字）。">
 <meta property="og:title" content="天赋探测器｜24 道题找到你的天赋组合">
 <meta property="og:description" content="完全免费、不收费、不用于盈利。直觉选择 × 日常行为 × 能量信号，约 5 分钟测出你的天赋倾向；选项不合适还能自己写，本机 AI 语义增强读懂你的话。">
 <meta property="og:type" content="website">
@@ -517,10 +517,10 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 </head>
 <body>
 <header class="topbar">
-  <div class="brand" aria-label="天赋探测器 1.0.0">
+  <div class="brand" aria-label="天赋探测器 1.2.0">
     <span class="brand-mark" aria-hidden="true"></span>
     <span>天赋探测器</span>
-    <span class="brand-ver">1.0.0</span>
+    <span class="brand-ver">1.2.0</span>
   </div>
   <div class="top-meta"><i aria-hidden="true"></i>24 道题 · 约 5 分钟</div>
 </header>
@@ -535,6 +535,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           <h1>别猜了，<br>测测你的<br><span class="mark">天赋</span>在哪。</h1>
           <p class="hero-lead">24 道小题，约 5 分钟。不只看你“喜欢什么”，还把<strong>直觉选择、日常行为、做完有没有能量</strong>放在一起，算出一张更接近真实的六维天赋画像。选项都不像你？可以自己写一句。</p>
           <ul class="hero-facts">
+            <li>打开就能用</li>
             <li>24 道题</li>
             <li>约 5 分钟</li>
             <li>三源评分</li>
@@ -544,9 +545,10 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           <div class="cta-row">
             <button type="button" class="btn btn-primary" data-action="start">开始探测 <span class="arrow" aria-hidden="true">→</span></button>
             <button type="button" class="btn btn-ghost" data-action="scroll-method">它怎么测 ↓</button>
+            <button type="button" class="btn btn-ghost" data-action="share-link" id="shareLinkBtn" hidden>复制链接发给朋友 <span class="arrow" aria-hidden="true">↗</span></button>
           </div>
           <div class="start-saved" id="startSaved"></div>
-          <p class="hero-note">12 道直觉二选一 + 12 道日常表现题，每题都可以“自己写”。凭真实情况选，别选“应该做到”的那个。</p>
+          <p class="hero-note">不用下载、不用注册，打开这个网页就能开始，手机电脑都行。12 道直觉二选一 + 12 道日常表现题，每题都可以“自己写”。凭真实情况选，别选“应该做到”的那个。</p>
         </div>
 
         <div class="hero-art" aria-hidden="true">
@@ -653,6 +655,10 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         <div class="faq">
           <h2>常见问题</h2>
           <details>
+            <summary>需要下载、注册或者填手机号吗？</summary>
+            <p>都不需要。直接打开网页链接就能做题，不用下载安装、不用注册账号、不用填手机号，也不收集你的答案。手机、平板、电脑都能用；把链接发给朋友，他点开就能测，你自己什么都不用部署。</p>
+          </details>
+          <details>
             <summary>这个工具收费吗？会用于盈利吗？</summary>
             <p>不收费，也不用于盈利。所有题目、结果和 7 天微验证计划都可以免费使用，没有付费解锁项目。测试结果仅供自我探索参考；如遇第三方以本工具名义收费，请勿支付。</p>
           </details>
@@ -703,7 +709,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     <p><strong>本工具完全免费、不收费，也不用于盈利。</strong>测试结果仅供自我探索和娱乐参考，不构成心理诊断、医疗建议或职业测评。如遇任何第三方以本工具名义收费，请勿支付。</p>
   </div>
   <div class="site-footer-row">
-    <span>天赋探测器 1.0.0 · 本地解析，不收集你的答案</span>
+    <span>天赋探测器 1.2.0 · 本地解析，不收集你的答案</span>
     <span>天赋是倾向 × 练习 × 机会</span>
   </div>
 </footer>
@@ -3515,6 +3521,10 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     if (!text) return;
     copyTextWithFallback(text, '结果已复制，可以发给朋友或存进备忘录', '复制失败，请手动选中文字复制');
   }
+  function sharePageLink(){
+    if (!isCloudPage()) return;
+    copyTextWithFallback(location.href.split('#')[0], '链接已复制，发给朋友点开就能测', '复制失败，请手动复制地址栏的链接');
+  }
   function buildShareText(){
     var r = state.result;
     if (!r) return '';
@@ -3566,6 +3576,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     else if (action === 'tie-pick') pickTie(actionEl.dataset.key);
     else if (action === 'check') toggleCheck(actionEl.dataset.index);
     else if (action === 'copy') copyResult();
+    else if (action === 'share-link') sharePageLink();
     else if (action === 'share') shareResult();
     else if (action === 'calibrate-start') startCalibration();
     else if (action === 'calib-exit') exitCalibration();
@@ -3693,6 +3704,8 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
   state.saved = loadSaved();
   state.draft = loadDraft();
   updateStartSaved();
+  var shareBtn = document.getElementById('shareLinkBtn');
+  if (shareBtn && isCloudPage()) shareBtn.hidden = false;
   showView('start');
   hidePlatformWatermarks();
 })();
