@@ -87,7 +87,7 @@
       .slice(0, 5)
       .map((x) => x.job);
     const statusText = job.status === 'new' ? '人社部新职业，信息可能还在完善' : job.status === 'declining' ? '行业需求下降，不建议作为首选' : job.status === 'obsolete' ? '已取消或基本消失，不建议选择' : '当前正常职业';
-    document.title = `${job.name}｜天赋探测器 2.0.0`;
+    document.title = `${job.name}｜天赋探测器 2.0.2`;
 
     $('#jobRoot').innerHTML = `
       <section class="detail-hero">

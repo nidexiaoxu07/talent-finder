@@ -59,7 +59,56 @@
     }
   }
 
+  var SHARE_URL = 'https://nidexiaoxu07.github.io/talent-finder/';
+  var SHARE_TEXT = '天赋探测器：天赋、MBTI、职业兴趣可以分开测，三套全测后看职业匹配。免费、无需注册，结果只存本机。';
+
+  function copyFallback(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copyShareLink() {
+    const done = () => TF.toast('链接已复制，发给朋友就能打开');
+    const fail = () => TF.toast('复制失败，请手动复制：' + SHARE_URL);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(SHARE_URL)
+        .then(done)
+        .catch(() => { copyFallback(SHARE_URL) ? done() : fail(); });
+      return;
+    }
+    copyFallback(SHARE_URL) ? done() : fail();
+  }
+
+  function bindShare() {
+    const btn = document.getElementById('shareToolBtn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (navigator.share) {
+        navigator.share({ title: '天赋探测器', text: SHARE_TEXT, url: SHARE_URL })
+          .catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            copyShareLink();
+          });
+        return;
+      }
+      copyShareLink();
+    });
+  }
+
   async function init() {
+    bindShare();
     render();
     try {
       const meta = await TF.loadMeta();

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>天赋探测器 2.0.0｜天赋、人格与职业兴趣，分开测，合起来看</title>
+  <title>天赋探测器 2.0.2｜天赋、人格与职业兴趣，分开测，合起来看</title>
   <meta name="description" content="三套测试可以分开做：天赋 24 题、MBTI 风格 24 题、职业兴趣 18+6 题。三套全测后解锁个性化职业报告。免费、无需注册，结果只保存在本机；不展示薪资数据。">
-  <meta property="og:title" content="天赋探测器 2.0.0｜天赋、人格与职业兴趣">
+  <meta property="og:title" content="天赋探测器 2.0.2｜天赋、人格与职业兴趣">
   <meta property="og:description" content="分开测，合起来看。三套全测后解锁职业匹配报告。免费、无需注册、结果只存本机。">
   <meta name="theme-color" content="#f6f3ea">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -14,10 +14,10 @@
 <body>
   <div class="page">
     <header class="topbar">
-      <a class="brand" href="index.html" aria-label="天赋探测器 2.0.0 首页">
+      <a class="brand" href="index.html" aria-label="天赋探测器 2.0.2 首页">
         <span class="brand-mark" aria-hidden="true">天</span>
         <span class="brand-name">天赋探测器</span>
-        <span class="version-badge">2.0.0</span>
+        <span class="version-badge">2.0.2</span>
       </a>
       <nav class="top-actions" aria-label="快捷入口">
         <a class="btn btn-sm btn-ghost" href="jobs.html">全部职业</a>
@@ -34,6 +34,7 @@
           <div class="flex mt-16">
             <a class="btn btn-primary" href="#modules">选一个开始 →</a>
             <a class="btn btn-ghost" href="jobs.html">先逛职业库</a>
+            <button type="button" class="btn btn-ghost" id="shareToolBtn">分享工具 ↗</button>
           </div>
         </div>
         <aside class="hero-side" aria-label="工具概况">
@@ -158,59 +159,36 @@
         </div>
       </section>
 
-      <section class="section" aria-labelledby="howTitle">
+      <section class="section" aria-labelledby="aboutTitle">
         <div class="section-head">
           <div>
-            <div class="kicker">HOW IT WORKS</div>
-            <h2 id="howTitle">它怎么合。</h2>
+            <div class="kicker">ABOUT</div>
+            <h2 id="aboutTitle">关于工具</h2>
           </div>
         </div>
         <div class="card">
-          <p style="margin:0">兴趣 35% + 天赋 30% + 人格/工作风格 15% + 能力门槛 10% + 环境/价值观 10%。三套全测后生成 Top 30；学历/证书投入差距过大的职业不会进入推荐，但仍可在职业库查看。报告会给 7 天和 30 天行动，用真实任务验证，而不是把结果当判决。</p>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="faqTitle">
-        <div class="section-head">
-          <div>
-            <div class="kicker">FAQ</div>
-            <h2 id="faqTitle">常见问题</h2>
+          <div class="spread" style="align-items:center;gap:18px;flex-wrap:wrap">
+            <div>
+              <p style="margin:0 0 6px"><strong>工具简介、更新日志、免责声明、常见问题和联系方式，都整理到了独立页面。</strong></p>
+              <p class="small muted" style="margin:0">包括作者的话、版本更新记录、合作邮箱、Bug 反馈邮箱和用户交流群。</p>
+            </div>
+            <div class="flex" style="gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary" href="about.html">查看关于工具 →</a>
+              <a class="btn btn-ghost" href="about.html#changelog">更新日志</a>
+            </div>
           </div>
-        </div>
-        <div class="card list-card">
-          <details>
-            <summary><b>只做一套，能看到什么？</b></summary>
-            <p class="small muted mt-8">只做天赋，就看天赋报告；只做 MBTI，就看 16 型报告；只做职业兴趣，就看 RIASEC 兴趣画像。三套都不会给你排名式的职业推荐。</p>
-          </details>
-          <details>
-            <summary><b>为什么职业推荐要三套全测？</b></summary>
-            <p class="small muted mt-8">因为“喜欢”“擅长”“适合的工作方式”和“现实能不能进入”是四件不同的事。只看一套，很容易把兴趣当成能力，或者把性格当成职业结论。</p>
-          </details>
-          <details>
-            <summary><b>为什么没有薪资？</b></summary>
-            <p class="small muted mt-8">薪资受地区、行业、经验、公司和个人谈判影响很大，静态数字容易误导。这里只给工作内容、入门路径、行业需求、自动化风险和城市产业提示，不给薪资或收入估算。</p>
-          </details>
-          <details>
-            <summary><b>我的答案会被上传吗？</b></summary>
-            <p class="small muted mt-8">不会。答案和结果只保存在你当前浏览器的 localStorage 里，不上传服务器。换设备或清除浏览器数据后，需要重新测。</p>
-          </details>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="note">
-          <strong>边界说明：</strong>本工具是结构化自我探索工具，不是临床心理测评、不是官方 MBTI 认证、不是招聘测评或录取标准。职业数据来自《中华人民共和国职业分类大典（2022年版）》、人社部新职业公告和平台/自由职业补充；具体岗位要求以企业招聘信息为准。页面不展示薪资、收入或待遇数据。
         </div>
       </section>
     </main>
 
     <footer class="footer">
       <div>
-        <div class="brand" style="margin-bottom:6px"><span class="brand-mark" style="width:28px;height:28px;font-size:14px;border-radius:8px">天</span><span class="brand-name" style="font-size:16px">天赋探测器 2.0.0</span></div>
+        <div class="brand" style="margin-bottom:6px"><span class="brand-mark" style="width:28px;height:28px;font-size:14px;border-radius:8px">天</span><span class="brand-name" style="font-size:16px">天赋探测器 2.0.2</span></div>
         <div>免费使用 · 无需注册 · 结果只存本机</div>
       </div>
       <div class="flex">
         <a href="jobs.html">全部职业</a>
+        <a href="about.html">关于工具</a>
         <a href="sponsor.html">赞助作者</a>
         <a href="talent.html">天赋测试</a>
         <a href="mbti.html">MBTI</a>

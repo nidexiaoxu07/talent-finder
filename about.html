@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于工具｜天赋探测器 2.0.2</title>
+  <meta name="description" content="天赋探测器工具简介、作者的话、更新日志、免责声明、常见问题，以及合作、Bug 反馈和用户交流群联系方式。">
+  <meta name="theme-color" content="#f6f3ea">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .log-list { gap: 0; }
+    .log-item { border-top: 1px dashed var(--line); padding: 14px 0; }
+    .log-item:first-child { border-top: 0; padding-top: 0; }
+    .log-item:last-child { padding-bottom: 0; }
+    .log-item summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+    .log-item summary::-webkit-details-marker { display: none; }
+    .log-item summary::before {
+      content: "+"; display: inline-grid; place-items: center;
+      width: 20px; height: 20px; border: 1.4px solid var(--line-strong); border-radius: 50%;
+      font-size: 14px; line-height: 1; font-weight: 800; flex: none;
+    }
+    .log-item[open] summary::before { content: "−"; }
+    .log-item summary b { font-size: 15px; letter-spacing: -0.01em; }
+    .log-item ul { margin: 10px 0 0 28px; padding-left: 18px; }
+    .log-item li { margin: 4px 0; }
+    #changelog .section-head p a { white-space: nowrap; }
+    @media (max-width: 640px) {
+      .log-item ul { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="返回天赋探测器首页">
+        <span class="brand-mark" aria-hidden="true">关</span>
+        <span class="brand-name">关于工具</span>
+        <span class="version-badge">2.0.2</span>
+      </a>
+      <nav class="top-actions" aria-label="快捷入口">
+        <a class="btn btn-sm btn-ghost" href="index.html">← 返回首页</a>
+        <a class="btn btn-sm btn-ghost" href="jobs.html">全部职业</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" style="grid-template-columns:1fr;padding-bottom:20px">
+        <div>
+          <div class="kicker">ABOUT THIS TOOL</div>
+          <h1 class="hero-title" style="font-size:clamp(40px,7vw,76px)">关于<br><span class="hl">天赋探测器</span>。</h1>
+          <p class="hero-lead">一个免费、无需注册的自我探索工具：三套测试可以分开做，三套全测后生成职业匹配报告。结果只保存在当前浏览器，不上传服务器。</p>
+          <div class="flex mt-16">
+            <span class="pill pill-green">免费使用</span>
+            <span class="pill">无需注册</span>
+            <span class="pill pill-blue">结果只存本机</span>
+            <span class="pill">GitHub 开源</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="authorTitle">
+        <div class="card" style="background:var(--lime-soft);border-left:8px solid var(--ink)">
+          <div class="kicker">A NOTE FROM THE AUTHOR</div>
+          <h2 id="authorTitle" style="margin:8px 0 12px;font-family:'Songti SC','Noto Serif SC',serif;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.04em">作者的话</h2>
+          <p style="margin:0 0 12px">每个人的经历、状态、心理和环境都不同，同一个人在不同时期做，结果也可能不一样。这个测试只能提供一种参考方向，路从来不止一条。真正有用的，是坚持和自信。请不要因为一次测试，就否定现在的工作和生活。</p>
+          <p class="small muted" style="margin:0">— nidexiaoxu07</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="introTitle">
+        <div class="section-head">
+          <div>
+            <div class="kicker">WHAT IT IS</div>
+            <h2 id="introTitle">工具简介</h2>
+          </div>
+          <p>它不是一份标准答案，只是一次结构化的自我梳理。</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>三套独立测试</h3>
+            <p class="small muted">可以只做其中一套，也可以三套都做。</p>
+            <ul class="small muted" style="margin:8px 0 0;padding-left:20px">
+              <li>天赋测试：24 题，六维天赋画像</li>
+              <li>MBTI 风格：24 题，16 型工作风格报告</li>
+              <li>职业兴趣：18 题兴趣 + 6 题现实条件</li>
+            </ul>
+            <p class="small muted" style="margin:10px 0 0">职业推荐需要三套全部完成；单测只给对应的独立报告，不做排名式职业推荐。</p>
+          </div>
+          <div class="card">
+            <h3>职业库与匹配报告</h3>
+            <p class="small muted">职业库收录 1,807 条职业条目，包含官方职业分类、2024/2025 新职业和平台/自由职业补充。</p>
+            <p class="small muted" style="margin:10px 0 0">三套全测后，报告会给出 Top 30、职业族群、谨慎方向、7 天和 30 天行动建议。过时、衰退或需求过低的职业不进入推荐，但仍可在职业库搜索查看。</p>
+          </div>
+          <div class="card">
+            <h3>免费与隐私</h3>
+            <p class="small muted">测试和结果不收费，没有付费解锁。不需要注册，不收集你的答案；答案和结果只保存在当前浏览器的 localStorage 里。</p>
+            <p class="small muted" style="margin:10px 0 0">换设备或清除浏览器数据后，需要重新测试。</p>
+          </div>
+          <div class="card">
+            <h3>开源地址</h3>
+            <p class="small muted">代码公开在 GitHub，欢迎查看、Star 或反馈问题。</p>
+            <a class="btn btn-primary mt-8" href="https://github.com/nidexiaoxu07/talent-finder" target="_blank" rel="noopener">打开 GitHub 仓库 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 更新日志：每次发布时与 GitHub 提交说明同步，版本号、日期和条目保持一致 -->
+      <section class="section" id="changelog" aria-labelledby="changelogTitle">
+        <div class="section-head">
+          <div>
+            <div class="kicker">CHANGELOG</div>
+            <h2 id="changelogTitle">更新日志</h2>
+          </div>
+          <p>每次发布都与 GitHub 更新说明同步。<a href="https://github.com/nidexiaoxu07/talent-finder/commits/main" target="_blank" rel="noopener">查看 GitHub 提交记录 ↗</a></p>
+        </div>
+        <div class="card list-card log-list">
+          <details class="log-item" open>
+            <summary><b>2.0.2</b><span class="pill pill-green">最新</span><span class="small muted">2026-12-24</span></summary>
+            <ul class="small muted">
+              <li>新增“关于工具”独立页面：作者的话、工具简介、更新日志、免责声明、常见问题、联系方式都集中在这里。</li>
+              <li>新增作者的话。</li>
+              <li>新增“更新日志”板块：历史记录补到 1.0.0，当前 2.0.2 默认展开；以后每次发布都与 GitHub 提交说明同步。</li>
+              <li>新增联系方式：合作邮箱 nidexiaoxu07@163.com，Bug 反馈邮箱 2380281500@qq.com，用户交流群 QQ 857616146，页内可一键复制群号。</li>
+              <li>首页新增“关于工具”和“更新日志”入口；各页面页脚新增“关于工具”入口。</li>
+              <li>首页删除“它怎么合”整块。</li>
+              <li>首页原来的常见问题和边界说明移到“关于工具”页，首页只保留入口。</li>
+              <li>恢复首页“分享工具”入口；天赋测试页和结果页的分享按钮改为始终显示。</li>
+              <li>清理旧版文案和不必要的提示。</li>
+              <li>版本号更新为 2.0.2。</li>
+            </ul>
+          </details>
+          <details class="log-item">
+            <summary><b>2.0.0</b><span class="small muted">历史版本</span></summary>
+            <ul class="small muted">
+              <li>首页改为模块化：天赋测试、MBTI 人格测试、职业兴趣测试三张独立卡片，可以只测其中一项；职业推荐需要三套全部完成。</li>
+              <li>题量：天赋 24 题、MBTI 24 题、职业兴趣 18 题 + 6 道现实条件题。</li>
+              <li>职业库扩充到 1,807 条：官方职业分类 1,636 条、2024/2025 新职业 36 条、平台/自由职业 132 条、历史职业 3 条。</li>
+              <li>过时、衰退、需求过低或自动化风险过高的职业不进入推荐，但仍可在职业库中搜索查看。</li>
+              <li>城市视角默认按全国展示，不读取定位，也不会只针对某一个地区。</li>
+              <li>新增“赞助作者”页面：赞助完全自愿，不解锁任何功能；微信、支付宝收款码已配置。</li>
+              <li>清理旧版文案和不必要的提示。</li>
+              <li>版本号更新为 2.0.0。</li>
+            </ul>
+          </details>
+          <details class="log-item">
+            <summary><b>1.3.3</b><span class="small muted">历史版本</span></summary>
+            <ul class="small muted">
+              <li>移除 24MB 深度模式，本地语义引擎改为常开，打开就能用。</li>
+              <li>分享链接、结果分享和海报二维码统一指向网页版。</li>
+              <li>页脚增加“网页版”入口。</li>
+              <li>版本号统一为 1.3.3。</li>
+            </ul>
+          </details>
+          <details class="log-item">
+            <summary><b>1.3.2</b><span class="small muted">历史版本</span></summary>
+            <ul class="small muted">
+              <li>新增 11 类做法解析：独立分析、借鉴经验、动手试错、转交授权、工具放大、社交扩散、退出回避、情绪调节、没发生、不会、无感。</li>
+              <li>每题增加三个快捷出口：“都不像我”“没发生过”“我也不会”。</li>
+              <li>结果页增加行为模式画像，显示做法标签和有效题数。</li>
+              <li>新增结果海报与双人对比。</li>
+              <li>新增否定与转折归一化，先处理“不是 A，是 B”这类句式。</li>
+            </ul>
+          </details>
+          <details class="log-item">
+            <summary><b>1.3.1</b><span class="small muted">历史版本</span></summary>
+            <ul class="small muted">
+              <li>本机语义默认开启，深度模式可以跳过。</li>
+            </ul>
+          </details>
+          <details class="log-item">
+            <summary><b>1.3.0</b><span class="small muted">历史版本</span></summary>
+            <ul class="small muted">
+              <li>新增做法解析、跳过选项、结果海报与双人对比。</li>
+            </ul>
+          </details>
+          <details class="log-item">
+            <summary><b>1.2.0</b><span class="small muted">历史版本</span></summary>
+            <ul class="small muted">
+              <li>新增打开即用的网页版与复制链接。</li>
+              <li>加入网络用语、谐音梗识别与说明。</li>
+            </ul>
+          </details>
+          <details class="log-item">
+            <summary><b>1.0.0</b><span class="small muted">历史版本</span></summary>
+            <ul class="small muted">
+              <li>首版：24 道题、自定义答案、本机语义引擎与一键分享。</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="disclaimerTitle">
+        <div class="section-head">
+          <div>
+            <div class="kicker">DISCLAIMER</div>
+            <h2 id="disclaimerTitle">免责声明</h2>
+          </div>
+        </div>
+        <div class="card list-card">
+          <p><strong>不是心理诊断。</strong>本工具是结构化自我探索工具，不是临床心理测评，也不能替代专业心理咨询、诊断或治疗。</p>
+          <p><strong>不是官方 MBTI 认证。</strong>MBTI 风格测试使用原创题目，只参考四维偏好框架，不是官方 MBTI 题本，也不代表任何官方认证。</p>
+          <p><strong>不是招聘或录取标准。</strong>职业匹配报告只用于自我探索，不构成招聘测评、录取标准或对个人能力的定论。</p>
+          <p><strong>结果只是参考方向。</strong>测试结果会随经历、状态和环境变化，不构成心理、医疗、法律、投资或职业建议。重大决定请结合现实情况，并咨询相应专业人士。</p>
+          <p><strong>职业数据说明。</strong>职业名称、定义和任务来自《中华人民共和国职业分类大典（2022 年版）》与人社部新职业公告；平台/自由职业为补充条目，工作内容为概括。具体岗位要求以企业招聘信息为准。</p>
+          <p><strong>不展示收入数据。</strong>页面不展示收入、待遇类数字，也不提供收入估算；收入受地区、行业、经验、公司和个人情况影响很大，静态数字容易误导。</p>
+          <p><strong>赞助说明。</strong>赞助完全自愿，不解锁功能，也不影响测试结果。遇到任何第三方以本工具名义收费解锁、代测或卖结果，都不是本工具官方行为。</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faqTitle">
+        <div class="section-head">
+          <div>
+            <div class="kicker">FAQ</div>
+            <h2 id="faqTitle">常见问题</h2>
+          </div>
+        </div>
+        <div class="card list-card">
+          <details>
+            <summary><b>只做一套，能看到什么？</b></summary>
+            <p class="small muted mt-8">只做天赋，就看天赋报告；只做 MBTI，就看 16 型报告；只做职业兴趣，就看 RIASEC 兴趣画像。三套都不会给你排名式的职业推荐。</p>
+          </details>
+          <details>
+            <summary><b>为什么职业推荐要三套全测？</b></summary>
+            <p class="small muted mt-8">因为“喜欢”“擅长”“适合的工作方式”和“现实能不能进入”是四件不同的事。只看一套，很容易把兴趣当成能力，或者把性格当成职业结论。</p>
+          </details>
+          <details>
+            <summary><b>结果和我的真实感受不一致怎么办？</b></summary>
+            <p class="small muted mt-8">优先相信你自己的生活经验。测试只是一个参考方向，不是对你的判决；同一人在不同时期做，结果也可能变化。不要因为一次结果否定现在的工作和生活。</p>
+          </details>
+          <details>
+            <summary><b>我的答案会被上传吗？</b></summary>
+            <p class="small muted mt-8">不会。答案和结果只保存在你当前浏览器的 localStorage 里，不上传服务器。换设备或清除浏览器数据后，需要重新测。</p>
+          </details>
+          <details>
+            <summary><b>为什么没有收入数据？</b></summary>
+            <p class="small muted mt-8">收入受地区、行业、经验、公司和个人谈判影响很大，静态数字容易误导。这里只给工作内容、入门路径、行业需求、自动化风险和城市产业提示，不给收入或待遇估算。</p>
+          </details>
+          <details>
+            <summary><b>怎么反馈 Bug、合作或加群？</b></summary>
+            <p class="small muted mt-8">合作发 <a href="mailto:nidexiaoxu07@163.com">nidexiaoxu07@163.com</a>；Bug 反馈发 <a href="mailto:2380281500@qq.com">2380281500@qq.com</a>；用户交流群 QQ：857616146。</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="contactTitle">
+        <div class="section-head">
+          <div>
+            <div class="kicker">CONTACT</div>
+            <h2 id="contactTitle">联系作者</h2>
+          </div>
+          <p>合作、反馈或加群，建议在邮件标题里写清楚来意。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="pill pill-blue">合作</div>
+            <h3 style="margin:10px 0 6px">合作联系</h3>
+            <p class="small muted">项目合作、内容合作、工具定制等。</p>
+            <a class="btn btn-primary mt-8" href="mailto:nidexiaoxu07@163.com">nidexiaoxu07@163.com</a>
+          </div>
+          <div class="card">
+            <div class="pill pill-orange">反馈</div>
+            <h3 style="margin:10px 0 6px">Bug 反馈</h3>
+            <p class="small muted">遇到打不开、结果异常、页面错位等问题，发邮件时附上设备和浏览器。</p>
+            <a class="btn btn-ghost mt-8" href="mailto:2380281500@qq.com">2380281500@qq.com</a>
+          </div>
+          <div class="card">
+            <div class="pill pill-green">交流</div>
+            <h3 style="margin:10px 0 6px">用户交流群</h3>
+            <p class="small muted">QQ 群：<strong>857616146</strong></p>
+            <p class="small muted">在 QQ 里搜索群号即可加入。</p>
+            <button class="btn btn-sm btn-ghost" type="button" data-copy="857616146">复制群号</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>天赋探测器 2.0.2 · 免费使用 · 结果只存本机</div>
+      <div class="flex">
+        <a href="index.html">首页</a>
+        <a href="talent.html">天赋测试</a>
+        <a href="mbti.html">MBTI</a>
+        <a href="career.html">职业兴趣</a>
+        <a href="jobs.html">全部职业</a>
+        <a href="sponsor.html">赞助作者</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        var old = btn.textContent;
+        function done() {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = old; }, 1500);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

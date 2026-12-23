@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build the 2.0.0 occupation database from official entries plus new/platform jobs."""
+"""Build the 2.0.2 occupation database from official entries plus new/platform jobs."""
 import json
 import math
 import re
@@ -818,7 +818,7 @@ def main():
     (DATA / "cities.json").write_text(json.dumps(cities, ensure_ascii=False, indent=1), encoding="utf-8")
 
     meta = {
-        "version": "2.0.0",
+        "version": "2.0.2",
         "generatedAt": "2026-12-24",
         "total": len(records),
         "official": len([r for r in records if r["source"].startswith("官方")]),

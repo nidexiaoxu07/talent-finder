@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>天赋探测器 2.0.0｜24 道题 + 11 类做法解析，免费打开就能测</title>
+<title>天赋探测器 2.0.2｜24 道题 + 11 类做法解析，免费打开就能测</title>
 <meta name="description" content="测试和结果免费；赞助自愿，不解锁功能。打开网页就能测，不用下载、不用注册。24 道题，约 5 分钟；新增 11 类做法解析、跳过选项、结果海报和双人对比。选项不合适可以自己写，也可以直接选「都不像我 / 没发生过 / 我也不会」；本地语义增强默认开启、无需下载，完全离线、不上传文字。">
-<meta property="og:title" content="天赋探测器 2.0.0｜24 道题找到你的天赋组合">
+<meta property="og:title" content="天赋探测器 2.0.2｜24 道题找到你的天赋组合">
 <meta property="og:description" content="测试和结果免费；赞助自愿，不解锁功能。直觉选择 × 日常行为 × 能量信号，约 5 分钟测出你的天赋倾向；新增做法解析、跳过选项、结果海报和双人对比。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F4EFE3">
@@ -571,10 +571,10 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 <body>
 <div class="tf-backbar"><a href="index.html">← 返回天赋探测器 2.0</a><span>天赋测试 · 24 题 · 约 5 分钟</span><a href="sponsor.html">赞助作者</a></div>
 <header class="topbar">
-  <div class="brand" aria-label="天赋探测器 2.0.0">
+  <div class="brand" aria-label="天赋探测器 2.0.2">
     <span class="brand-mark" aria-hidden="true"></span>
     <span>天赋探测器</span>
-    <span class="brand-ver">2.0.0</span>
+    <span class="brand-ver">2.0.2</span>
   </div>
   <div class="top-meta"><i aria-hidden="true"></i>24 道题 · 约 5 分钟</div>
 </header>
@@ -599,7 +599,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
           <div class="cta-row">
             <button type="button" class="btn btn-primary" data-action="start">开始探测 <span class="arrow" aria-hidden="true">→</span></button>
             <button type="button" class="btn btn-ghost" data-action="scroll-method">它怎么测 ↓</button>
-            <button type="button" class="btn btn-ghost" data-action="share-link" id="shareLinkBtn" hidden>复制链接 <span class="arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="btn btn-ghost" data-action="share-link" id="shareLinkBtn">复制链接 <span class="arrow" aria-hidden="true">↗</span></button>
           </div>
           <div class="start-saved" id="startSaved"></div>
           <p class="hero-note">不用下载、不用注册，打开这个网页就能开始，手机电脑都行。12 道直觉二选一 + 12 道日常表现题，每题都可以“自己写”。凭真实情况选，别选“应该做到”的那个。</p>
@@ -767,8 +767,8 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     <p><strong>测试和结果不收费；赞助自愿，不解锁功能。</strong>测试结果仅供自我探索和娱乐参考，不构成心理诊断、医疗建议或职业测评。如遇任何第三方以本工具名义收费，请勿支付。</p>
   </div>
   <div class="site-footer-row">
-    <span>天赋探测器 2.0.0 · 本地解析，不收集你的答案</span>
-    <span><a class="footer-clean" href="https://nidexiaoxu07.github.io/talent-finder/" target="_blank" rel="noopener">网页版</a> · 天赋是倾向 × 练习 × 机会</span>
+    <span>天赋探测器 2.0.2 · 本地解析，不收集你的答案</span>
+    <span><a class="footer-clean" href="about.html">关于工具</a> · <a class="footer-clean" href="https://nidexiaoxu07.github.io/talent-finder/" target="_blank" rel="noopener">网页版</a> · 天赋是倾向 × 练习 × 机会</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3703,7 +3703,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     if (!p.customCount && !p.skipTotal){
       var f1 = DIMS[r.order[0]], f2 = DIMS[r.order[1]];
       return '<section class="profile-panel">' +
-        '<div class="pf-head"><span class="pf-kicker">行为模式画像 · 2.0.0</span>' +
+        '<div class="pf-head"><span class="pf-kicker">行为模式画像 · 2.0.2</span>' +
         '<span class="pf-count">有效题数 ' + TOTAL_QUESTIONS + ' / ' + TOTAL_QUESTIONS + '</span></div>' +
         '<h2>你是怎么把事做成的</h2>' +
         '<p class="pf-line">从 24 道选项看，你更常先【' + f1.name + '】：' + f1.tagline + '；辅助是【' + f2.name + '】。</p>' +
@@ -3731,7 +3731,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
       line += '这次没有写自定义答案，做法标签样本不足。';
     }
     return '<section class="profile-panel">' +
-      '<div class="pf-head"><span class="pf-kicker">行为模式画像 · 2.0.0</span>' +
+      '<div class="pf-head"><span class="pf-kicker">行为模式画像 · 2.0.2</span>' +
       '<span class="pf-count">有效题数 ' + p.effective + ' / ' + TOTAL_QUESTIONS + '</span></div>' +
       '<h2>你是怎么把事做成的</h2>' +
       '<p class="pf-line">' + line + '</p>' +
@@ -3889,7 +3889,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
         '<button type="button" class="btn btn-primary" data-action="poster">生成结果海报 <span class="arrow" aria-hidden="true">↗</span></button>' +
         '<button type="button" class="btn btn-ghost" data-action="compare">双人对比</button>' +
         '<button type="button" class="btn btn-ghost" data-action="copy">复制我的结果</button>' +
-        (isCloudPage() ? '<button type="button" class="btn btn-ghost" data-action="share">分享给朋友 <span class="arrow" aria-hidden="true">↗</span></button>' : '') +
+        '<button type="button" class="btn btn-ghost" data-action="share">分享给朋友 <span class="arrow" aria-hidden="true">↗</span></button>' +
         '<button type="button" class="btn btn-ghost" data-action="restart">重新测一次</button>' +
       '</div>' +
       '<p class="result-foot">结果已自动保存在这台设备的浏览器里 · 清除浏览器数据后会消失 · 本工具完全免费</p>';
@@ -3959,9 +3959,6 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     return lines.join('\n');
   }
 
-  function isCloudPage(){
-    return /^https?:$/i.test(location.protocol);
-  }
   function copyTextWithFallback(text, okMsg, failMsg){
     function fallbackCopy(){
       try {
@@ -4134,7 +4131,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     var x = c.getContext('2d');
     x.fillStyle = '#F3EEE2'; x.fillRect(0, 0, 1080, 1440);
     x.fillStyle = 'rgba(217,242,107,.55)'; x.beginPath(); x.arc(1010, 120, 190, 0, Math.PI*2); x.fill();
-    x.fillStyle = '#171A20'; tfSetFont(x, 26, 700); x.fillText('天赋探测器 · 2.0.0', 72, 96);
+    x.fillStyle = '#171A20'; tfSetFont(x, 26, 700); x.fillText('天赋探测器 · 2.0.2', 72, 96);
     x.textAlign = 'right'; x.fillStyle = '#6B6F76'; tfSetFont(x, 22, 500); x.fillText('免费 · 不用下载 · 不用注册', 1008, 94); x.textAlign = 'left';
     tfSetFont(x, 76, 900, true);
     var fs = tfFitFont(x, combo.name, 920, 76, 44, 900, true);
@@ -4218,7 +4215,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     var x = c.getContext('2d');
     x.fillStyle = '#F3EEE2'; x.fillRect(0,0,1080,1440);
     x.fillStyle = 'rgba(217,242,107,.55)'; x.beginPath(); x.arc(120, 120, 170, 0, Math.PI*2); x.fill();
-    x.fillStyle = '#171A20'; tfSetFont(x, 26, 700); x.fillText('天赋探测器 · 2.0.0', 72, 96);
+    x.fillStyle = '#171A20'; tfSetFont(x, 26, 700); x.fillText('天赋探测器 · 2.0.2', 72, 96);
     x.textAlign = 'right'; x.fillStyle = '#6B6F76'; tfSetFont(x, 22, 500); x.fillText('双人对比', 1008, 94); x.textAlign = 'left';
     tfSetFont(x, 62, 900, true); x.fillStyle = '#171A20'; x.fillText('你们俩，差在哪', 72, 190);
     var colY = 250;
@@ -4460,7 +4457,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
   state.draft = loadDraft();
   updateStartSaved();
   var shareBtn = document.getElementById('shareLinkBtn');
-  if (shareBtn && isCloudPage()) shareBtn.hidden = false;
+  if (shareBtn) shareBtn.hidden = false;
   showView('start');
   hidePlatformWatermarks();
 })();
