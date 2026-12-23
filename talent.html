@@ -4028,8 +4028,8 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     if (window.__tfQrTask) return window.__tfQrTask;
     window.__tfQrTask = new Promise(function(resolve, reject){
       var sc = document.createElement('script');
-      sc.src = 'https://fastly.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
-      sc.onload = function(){ resolve(true); };
+      sc.src = 'assets/qrcode.js';
+      sc.onload = function(){ window.qrcode ? resolve(true) : reject(new Error('qr lib missing')); };
       sc.onerror = function(){ reject(new Error('qr lib failed')); };
       document.head.appendChild(sc);
       setTimeout(function(){ if (!window.qrcode) reject(new Error('qr lib timeout')); }, 6000);
