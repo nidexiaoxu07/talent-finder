@@ -4402,7 +4402,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
     }
   });
 
-  /* ===== 隐藏平台注入的水印（只处理水印节点，不改页面内容） ===== */
+  
   var WM_TEXT_RE = /^(?:\u8c46\u5305\s*\u0041\u0049\s*\u751f\u6210|\u0047enerated by \u0044oubao \u0041\u0049)$/i;
   function hideWatermarkInRoot(root, depth){
     if (!root || depth > 3 || !root.querySelectorAll) return;
