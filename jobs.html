@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部职业｜天赋探测器 2.0.0</title>
+  <meta name="description" content="搜索 1,800+ 个职业条目：官方职业分类、2024/2025 新职业、平台与自由职业补充。看工作内容、入门路径、行业需求与自动化风险，不展示薪资。">
+  <meta name="theme-color" content="#f6f3ea">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="返回天赋探测器首页">
+        <span class="brand-mark" aria-hidden="true">库</span>
+        <span class="brand-name">全部职业</span>
+        <span class="version-badge">2.0.0</span>
+      </a>
+      <nav class="top-actions">
+        <a class="btn btn-sm btn-ghost" href="index.html">← 返回首页</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" style="grid-template-columns:1fr;padding-bottom:0">
+        <div>
+          <div class="kicker">OCCUPATION LIBRARY</div>
+          <h1 class="hero-title" style="font-size:clamp(38px,6vw,68px)">先看工作本身，<br>再看<span class="hl">适不适合</span>。</h1>
+          <p class="hero-lead">全部职业浏览不需要测试。可以按名称、行业、专业大类搜索；看工作内容、入门路径、行业需求、自动化风险和城市产业提示。这里不展示薪资。</p>
+          <div class="flex mt-16">
+            <span class="pill pill-blue" id="libraryCount">1,800+ 条</span>
+            <span class="pill pill-green">官方分类 + 新职业 + 平台职业</span>
+            <span class="pill">不展示薪资</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="筛选">
+        <div class="filters">
+          <div class="field">
+            <label for="q">搜索职业名称、别称或关键词</label>
+            <input class="input" id="q" type="search" placeholder="例如：软件工程师、护士、直播运营、电工" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="major">专业大类</label>
+            <select class="select" id="major">
+              <option value="">全部大类</option>
+              <option value="1">负责人 / 管理</option>
+              <option value="2">专业技术人员</option>
+              <option value="3">办事人员</option>
+              <option value="4">生活服务人员</option>
+              <option value="5">农林牧渔</option>
+              <option value="6">生产制造</option>
+              <option value="7">军队人员</option>
+              <option value="8">其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="status">职业状态</label>
+            <select class="select" id="status">
+              <option value="">全部状态</option>
+              <option value="new">新职业</option>
+              <option value="active">正常</option>
+              <option value="declining">需求下降</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tag">标签</label>
+            <select class="select" id="tag">
+              <option value="">全部标签</option>
+              <option value="新职业">新职业</option>
+              <option value="数字">数字</option>
+              <option value="绿色">绿色</option>
+              <option value="人工智能">人工智能</option>
+              <option value="照护">照护</option>
+              <option value="平台/自由职业补充">平台/自由职业</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="listTitle">
+        <div class="section-head">
+          <div>
+            <div class="kicker">RESULTS</div>
+            <h2 id="listTitle">职业列表</h2>
+          </div>
+          <p id="resultMeta">正在加载职业库…</p>
+        </div>
+        <div id="jobList" class="job-list"></div>
+        <div id="pagination" class="pagination"></div>
+        <div id="empty" class="card center" hidden>
+          <h3 style="margin:0 0 6px">没有找到匹配的职业</h3>
+          <p class="small muted" style="margin:0 0 12px">试试更短的关键词，或者切换专业大类。也可以搜“新职业”看近两年的新方向。</p>
+          <button class="btn btn-primary" type="button" id="resetBtn">清空筛选</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="note"><strong>数据说明：</strong>职业名称、定义和任务来自《中华人民共和国职业分类大典（2022年版）》与人社部新职业公告；平台/自由职业为补充条目，工作内容为概括。具体岗位要求以企业招聘信息为准。页面不展示薪资、收入或待遇数据。</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>全部职业 · 1,800+ 条 · 不展示薪资</div>
+      <div class="flex"><a href="index.html">首页</a><a href="career.html">职业兴趣</a><a href="mbti.html">MBTI</a><a href="sponsor.html">赞助作者</a></div>
+    </footer>
+  </div>
+  <script src="assets/app.js"></script>
+  <script src="assets/jobs.js"></script>
+</body>
+</html>

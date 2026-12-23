@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>职业兴趣与职业报告｜天赋探测器 2.0.0</title>
+  <meta name="description" content="18 道 RIASEC 职业兴趣题 + 6 个现实条件，单独出兴趣画像；天赋、MBTI、职业兴趣三套全测后解锁个性化职业匹配报告。">
+  <meta name="theme-color" content="#f6f3ea">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="返回天赋探测器首页">
+        <span class="brand-mark" aria-hidden="true">职</span>
+        <span class="brand-name">职业兴趣</span>
+        <span class="version-badge">2.0.0</span>
+      </a>
+      <nav class="top-actions">
+        <a class="btn btn-sm btn-ghost" href="jobs.html">全部职业</a>
+        <a class="btn btn-sm btn-ghost" href="index.html">← 返回首页</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="intro">
+        <div class="card" style="padding:clamp(24px,5vw,44px);border-width:1.8px;box-shadow:8px 8px 0 var(--green)">
+          <div class="kicker">RIASEC · 18 + 6 QUESTIONS</div>
+          <h1 style="margin:12px 0 10px;font-family:'Songti SC','Noto Serif SC',serif;font-size:clamp(36px,7vw,64px);line-height:1.05;letter-spacing:-.06em">你喜欢<br><span style="background:var(--green-soft);border:2px solid var(--ink);border-radius:12px;padding:0 10px;box-shadow:4px 4px 0 var(--green)">哪类任务</span>？</h1>
+          <p class="muted" style="max-width:720px;margin:0 0 16px">18 道兴趣题 + 6 个现实条件，约 5 分钟。先看你喜欢动手、研究、创意、助人、影响还是规范；再看学历、经验、环境、社交、体力和稳定偏好。</p>
+          <div class="flex">
+            <button class="btn btn-primary" id="startBtn" type="button">开始测试 →</button>
+            <a class="btn btn-ghost" href="index.html">先不做</a>
+          </div>
+          <div id="savedBox" class="mt-16"></div>
+          <div class="note mt-16"><strong>说明：</strong>职业兴趣不是能力鉴定。喜欢不等于能立刻胜任；最终报告会把兴趣、天赋、人格和现实条件放在一起看。</div>
+        </div>
+        <div class="grid-3 mt-16">
+          <div class="card"><div class="pill pill-green">01 · 兴趣</div><h3 style="margin:10px 0 4px;font-size:20px">RIASEC 六型</h3><p class="small muted" style="margin:0">现实型、研究型、艺术型、社会型、企业型、常规型。看你想靠近哪类任务。</p></div>
+          <div class="card"><div class="pill pill-green">02 · 条件</div><h3 style="margin:10px 0 4px;font-size:20px">现实门槛</h3><p class="small muted" style="margin:0">学历/证书投入、经验、环境、社交、体力、稳定偏好。避免“喜欢但进不去”。</p></div>
+          <div class="card"><div class="pill pill-green">03 · 报告</div><h3 style="margin:10px 0 4px;font-size:20px">三套全测才推荐</h3><p class="small muted" style="margin:0">单测只给兴趣画像；天赋和 MBTI 也完成后，才生成 Top 30 职业匹配报告。</p></div>
+        </div>
+      </section>
+
+      <section id="quiz" hidden>
+        <div class="quiz-top">
+          <div class="quiz-progress">
+            <b id="progressText">1 / 24</b>
+            <div class="progress-line"><i id="progressBar"></i></div>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="quitBtn" type="button">退出</button>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-kicker" id="qKicker">RIASEC · 01</div>
+          <h2 class="q-title" id="qTitle">题目</h2>
+          <p class="q-hint" id="qHint">凭第一反应选。没有正确答案，选“更像平时的你”的那个。</p>
+          <div class="scale-list" id="scaleList"></div>
+          <div class="quiz-nav">
+            <button class="btn btn-ghost" id="backBtn" type="button">← 上一题</button>
+            <span class="spacer"></span>
+            <button class="btn btn-ghost" id="neutralBtn" type="button">说不准，按中间算</button>
+            <button class="btn btn-primary" id="nextBtn" type="button" disabled>下一题 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="result" hidden></section>
+    </main>
+
+    <footer class="footer">
+      <div>职业兴趣与职业报告 · 不展示薪资数据</div>
+      <div class="flex"><a href="index.html">首页</a><a href="talent.html">天赋测试</a><a href="mbti.html">MBTI</a><a href="jobs.html">全部职业</a><a href="sponsor.html">赞助作者</a></div>
+    </footer>
+  </div>
+  <script src="assets/app.js"></script>
+  <script src="assets/career.js"></script>
+</body>
+</html>
